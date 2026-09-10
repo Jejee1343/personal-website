@@ -6,8 +6,9 @@ toc: false
 ---
 
 ::: {layout-ncol="2"}
-!(images/top-01.png) !(
-images/top-02.png)
+!(images/top-01.png)
+
+!(images/top-02.png)
 :::
 
 ------------------------------------------------------------------------
@@ -19,8 +20,22 @@ images/top-02.png)
 
 ![(A curious squirrel)](images/handcrafted/piece-02.png)
 
-![(Orange Blossom Promise)](images/handcrafted/piece-03.png) ![(Twilight Sage)](images/handcrafted/piece-04.png) ![(Lavender Murmurs)](images/handcrafted/piece-05.png) ![(Roof of Oral Cavity)](images/handcrafted/piece-06.png) ![(Bony Framework)](images/handcrafted/piece-07.png) ![(Lungs in Situ)](images/handcrafted/piece-09.png) ![(Anterior Thoracic Wall)](images/handcrafted/piece-08.png)
+![(Orange Blossom Promise)](images/handcrafted/piece-03.png)
+
+![(Twilight Sage)](images/handcrafted/piece-04.png)
+
+![(Lavender Murmurs)](images/handcrafted/piece-05.png)
+
+![(Roof of Oral Cavity)](images/handcrafted/piece-06.png)
+
+![(Bony Framework)](images/handcrafted/piece-07.png)
+
+![(Lungs in Situ)](images/handcrafted/piece-09.png)
+
+![(Anterior Thoracic Wall)](images/handcrafted/piece-08.png)
 :::
+
+------------------------------------------------------------------------
 
 **Drawing**
 
