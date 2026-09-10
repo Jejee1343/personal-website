@@ -1,22 +1,47 @@
 ---
 title: "Hands-crafted"
-subtitle: "Things I make away from the keyboard"
+subtitle: "by Jeerawan"
 lightbox: auto
 toc: false
 ---
 
+::: {layout-ncol="2"}
+!(images/top-01.png) !(
+images/top-02.png)
+:::
+
+------------------------------------------------------------------------
+
+**Watercolor**
+
 ::: {layout-ncol="3"}
-![*(Caption)*](images/handcrafted/piece-01.svg)
+![(Whispers in the Wattle Tree)](images/handcrafted/piece-01.png)
 
-![*(Caption)*](images/handcrafted/piece-02.svg)
+![(A curious squirrel)](images/handcrafted/piece-02.png)
 
-![*(Caption)*](images/handcrafted/piece-03.svg)
+![(Orange Blossom Promise)](images/handcrafted/piece-03.png) ![(Twilight Sage)](images/handcrafted/piece-04.png) ![(Lavender Murmurs)](images/handcrafted/piece-05.png) ![(Roof of Oral Cavity)](images/handcrafted/piece-06.png) ![(Bony Framework)](images/handcrafted/piece-07.png) ![(Lungs in Situ)](images/handcrafted/piece-09.png) ![(Anterior Thoracic Wall)](images/handcrafted/piece-08.png)
+:::
 
-![*(Caption)*](images/handcrafted/piece-04.svg)
+**Drawing**
 
-![*(Caption)*](images/handcrafted/piece-05.svg)
+::: {layout-ncol="3"}
+![*(Quiet After the Toast)*](images/handcrafted/piece-11.png)
 
-![*(Caption)*](images/handcrafted/piece-06.svg)
+![*(Striped Afternoon)*](images/handcrafted/piece-12.png)
+
+![*(Pine - Apple)*](images/handcrafted/piece-13.png)
+
+![*(Magnolia in Monochrome)*](images/handcrafted/piece-14.png)
+
+![*(Shadowed Blooms)*](images/handcrafted/piece-15.png)
+
+![*(Single Bloom of Grace)*](images/handcrafted/piece-16.png)
+
+![*(Banana in the Spotlight)*](images/handcrafted/piece-17.png)
+
+![*(Under the Skin)*](images/handcrafted/piece-18.png)
+
+![*(Blueprint of Strength)*](images/handcrafted/piece-19.png)
 :::
 
 ------------------------------------------------------------------------
