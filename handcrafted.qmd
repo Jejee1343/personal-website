@@ -6,9 +6,9 @@ toc: false
 ---
 
 ::: {layout-ncol="2"}
-!(images/top-01.png)
+![](images/top-01.png)
 
-!(images/top-02.png)
+![](images/top-02.png)
 :::
 
 ------------------------------------------------------------------------
