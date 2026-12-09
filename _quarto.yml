@@ -1,14 +1,11 @@
 project:
   type: website
   output-dir: docs
-  # Keeps the custom domain alive across renders. Do not remove.
-  resources:
-    - CNAME
 
 website:
   title: "Jeerawan Jampit"
   description: "Economics graduate student — portfolio, projects, and writing."
-  site-url: "https://jeerawanjampit.com"
+  site-url: "https://jejee1343.github.io/personal-website"
   navbar:
     left:
       - href: index.qmd
