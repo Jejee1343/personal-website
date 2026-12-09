@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - research/econometrics-iii/Final_Project.html
 
 website:
   title: "Jeerawan Jampit"
@@ -21,7 +23,7 @@ website:
           - href: research.qmd
             text: Research Overview
           - text: "---"
-          - href: research/econometrics-iii/Final_Project.qmd
+          - href: research/econometrics-iii/Final_Project.html
             text: Econometrics III
       - href: internship.qmd
         text: Internship
