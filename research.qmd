@@ -14,6 +14,20 @@ toc: true
 ::::::::::::::: {.grid .project-grid}
 ::::: {.g-col-12 .g-col-sm-6 .g-col-md-4}
 :::: {.card .h-100 .border-0 .text-left}
+![](images/research05.png){.card-img-top fig-alt="Map of Mid-Atlantic PUMAs showing data center treatment rings"}
+
+::: card-body
+**Econometric III**
+
+Do Data Centers Change Household Electricity Bills? Evidence from the Mid-Atlantic, 2012 to 2021
+
+[Read More](research/econometrics-iii/Final_Project.html)
+:::
+::::
+:::::
+
+::::: {.g-col-12 .g-col-sm-6 .g-col-md-4}
+:::: {.card .h-100 .border-0 .text-left}
 ![](images/research01.png){.card-img-top fig-alt="Econometrics I project cover"}
 
 ::: card-body

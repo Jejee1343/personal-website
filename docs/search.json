@@ -7,445 +7,11 @@
     "text": "Watercolor\n\n\n\n\n\n\n(Whispers in the Wattle Tree)\n\n\n\n\n\n\n\n(A curious squirrel)\n\n\n\n\n\n\n\n(Orange Blossom Promise)\n\n\n\n\n\n\n\n\n\n(Twilight Sage)\n\n\n\n\n\n\n\n(Lavender Murmurs)\n\n\n\n\n\n\n\n(Roof of Oral Cavity)\n\n\n\n\n\n\n\n\n\n(Bony Framework)\n\n\n\n\n\n\n\n(Lungs in Situ)\n\n\n\n\n\n\n\n(Anterior Thoracic Wall)\n\n\n\n\n\n\nDrawing\n\n\n\n\n\n\n(Quiet After the Toast)\n\n\n\n\n\n\n\n(Striped Afternoon)\n\n\n\n\n\n\n\n(Pine - Apple)\n\n\n\n\n\n\n\n\n\n(Magnolia in Monochrome)\n\n\n\n\n\n\n\n(Shadowed Blooms)\n\n\n\n\n\n\n\n(Single Bloom of Grace)\n\n\n\n\n\n\n\n\n\n(Banana in the Spotlight)\n\n\n\n\n\n\n\n(Under the Skin)\n\n\n\n\n\n\n\n(Blueprint of Strength)"
   },
   {
-    "objectID": "research/econometrics-iii/assignment-01/index.html",
-    "href": "research/econometrics-iii/assignment-01/index.html",
-    "title": "Assignment 1",
-    "section": "",
-    "text": "(State what the assignment asks, in one or two sentences.)"
-  },
-  {
-    "objectID": "research/econometrics-iii/assignment-01/index.html#question",
-    "href": "research/econometrics-iii/assignment-01/index.html#question",
-    "title": "Assignment 1",
-    "section": "",
-    "text": "(State what the assignment asks, in one or two sentences.)"
-  },
-  {
-    "objectID": "research/econometrics-iii/assignment-01/index.html#data",
-    "href": "research/econometrics-iii/assignment-01/index.html#data",
-    "title": "Assignment 1",
-    "section": "Data",
-    "text": "Data\n(Source, time period, unit of observation, sample size.)"
-  },
-  {
-    "objectID": "research/econometrics-iii/assignment-01/index.html#method",
-    "href": "research/econometrics-iii/assignment-01/index.html#method",
-    "title": "Assignment 1",
-    "section": "Method",
-    "text": "Method\n(The model or approach. Equations render automatically:)\n\\[\ny_i = \\beta_0 + \\beta_1 x_i + \\varepsilon_i\n\\]"
-  },
-  {
-    "objectID": "research/econometrics-iii/assignment-01/index.html#analysis",
-    "href": "research/econometrics-iii/assignment-01/index.html#analysis",
-    "title": "Assignment 1",
-    "section": "Analysis",
-    "text": "Analysis\n(When you are ready for live code, change the fence below from r topkq — see README.md for what you need installed.)\nlibrary(ggplot2)\n\nggplot(mpg, aes(displ, hwy, colour = class)) +\n  geom_point() +\n  labs(x = \"Engine displacement\", y = \"Highway MPG\")"
-  },
-  {
-    "objectID": "research/econometrics-iii/assignment-01/index.html#results",
-    "href": "research/econometrics-iii/assignment-01/index.html#results",
-    "title": "Assignment 1",
-    "section": "Results",
-    "text": "Results\n(What the estimates say. A table or a figure helps here.)"
-  },
-  {
-    "objectID": "research/econometrics-iii/assignment-01/index.html#conclusion",
-    "href": "research/econometrics-iii/assignment-01/index.html#conclusion",
-    "title": "Assignment 1",
-    "section": "Conclusion",
-    "text": "Conclusion\n(One paragraph: what this means, and what the limitations are.)"
-  },
-  {
-    "objectID": "internship.html",
-    "href": "internship.html",
-    "title": "Internship",
-    "section": "",
-    "text": "Role · (Month Year – Month Year) · (City, State)\n(One paragraph on what the organization does and where you fit in.)\n\n\n\n(A project or responsibility, with the result if you can measure it.)\n(Another one.)\n(Another one.)\n\n\n\n\n(R, Excel, SQL, Tableau — whatever applied.)\n\n\n\n(Two or three sentences. What surprised you, what you would do differently, what skill you built that you did not have before.)\n\n(If you have more than one internship, copy the block above and add it here. Most recent first.)"
-  },
-  {
-    "objectID": "internship.html#organization-name",
-    "href": "internship.html#organization-name",
-    "title": "Internship",
-    "section": "",
-    "text": "Role · (Month Year – Month Year) · (City, State)\n(One paragraph on what the organization does and where you fit in.)\n\n\n\n(A project or responsibility, with the result if you can measure it.)\n(Another one.)\n(Another one.)\n\n\n\n\n(R, Excel, SQL, Tableau — whatever applied.)\n\n\n\n(Two or three sentences. What surprised you, what you would do differently, what skill you built that you did not have before.)\n\n(If you have more than one internship, copy the block above and add it here. Most recent first.)"
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Jeerawan Jampit",
     "section": "",
     "text": "I’m a graduate student in economics at Old Dominion University, where I’m pursuing my M.A. I’m drawn to econometrics, economic analytics, health economics, and business analysis — essentially, any place where data can help explain how people and markets behave. Along the way I’ve worked in data analysis, marketing analytics, competitive intelligence, and staffing analytics, using tools like Excel, SQL, R, Tableau, and Avionté.\n\n“Creativity is thinking up new things. Innovation is doing new things.” - Theodore Levitt"
-  },
-  {
-    "objectID": "index.html#around-the-site",
-    "href": "index.html#around-the-site",
-    "title": "Jeerawan Jampit",
-    "section": "Around the site",
-    "text": "Around the site\n\nMore About Me — background, interests, and how I got here.\nResume — education, experience, and skills.\nCourses — what I have studied and what I am taking now.\nResearch — projects and rendered analyses, including Econometrics III.\nInternship — applied work outside the classroom.\nHandcrafted — things I make with my hands."
-  },
-  {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Research",
-    "section": "",
-    "text": "Econometric I\nUnemployment Shocks and the Alternative-Credit Sector: A State-Level Time-Series Analysis of Virginia, 2012–2023\nRead More\n\n\n\n\n\n\n\nHealth Economics: A Global Perspective\nThe Economics of Malaria Prevention: A Global Cost-Benefit Analysis of Vaccination and Prevention Programs\nRead More\n\n\n\n\n\n\n\nAdvanced Macroecon Analysis\nWhat Factors Influence Economic Growth in Argentina? Focus on Trade Openness, Capital Formation, and Labor Market Conditions\nRead More\n\n\n\n\n\n\n\nMedical and Science Media (Thai)\nThe design of an interactive E-book providing high school pupils with knowledge on Covid-19\nRead More"
-  },
-  {
-    "objectID": "research.html#what-i-work-on",
-    "href": "research.html#what-i-work-on",
-    "title": "Research",
-    "section": "What I work on",
-    "text": "What I work on\n(Two or three sentences on your research interests — the questions you find interesting and the methods you use. Keep it plain enough that a non-economist could follow it.)\nMy interests sit around applied econometrics, with a focus on (labor / development / your field)."
-  },
-  {
-    "objectID": "research.html#course-work",
-    "href": "research.html#course-work",
-    "title": "Research",
-    "section": "Course work",
-    "text": "Course work\n\nEconometrics III\nRendered assignments and projects from Econometrics III, written in Quarto. Each one shows the question, the data, the code, and what I found."
-  },
-  {
-    "objectID": "research.html#independent-projects",
-    "href": "research.html#independent-projects",
-    "title": "Research",
-    "section": "Independent projects",
-    "text": "Independent projects\n(As you start your own projects, add them here — a heading, two or three sentences, and a link to the write-up.)"
-  },
-  {
-    "objectID": "research.html#working-with-data",
-    "href": "research.html#working-with-data",
-    "title": "Research",
-    "section": "Working with data",
-    "text": "Working with data\nEverything on this site is written in Quarto, which means the analysis, the code, and the writing live in one file. If you want to see how a result was produced, the code is right there in the page."
-  },
-  {
-    "objectID": "courses.html",
-    "href": "courses.html",
-    "title": "Courses",
-    "section": "",
-    "text": "Mathematical Economics\nEconomics Analytics\nAdvanced Microeconomics Analysis\nAdvanced Macroeconomic Analysis - Course Project\nHealth Economics: A Global Perspective - Course Project\nSupply Chain management - Course Project\nPrescriptive Analytics of Management Science - Course Project\nEconometrics I - Course Project\nEconometrics II - Course Project\nEconometrics III - Course Project\nResearch Methods (Capstone) - Course Project"
-  },
-  {
-    "objectID": "courses.html#currently-taking",
-    "href": "courses.html#currently-taking",
-    "title": "Courses",
-    "section": "",
-    "text": "Course\nTerm\nFocus\n\n\n\n\nEconometrics III\nFall 2026\nPanel data, causal inference, applied work in R\n\n\n(Course name)\nFall 2026\n(One line on what it covers)"
-  },
-  {
-    "objectID": "courses.html#completed-graduate",
-    "href": "courses.html#completed-graduate",
-    "title": "Courses",
-    "section": "Completed — graduate",
-    "text": "Completed — graduate\n\n\n\n\n\n\n\n\nCourse\nTerm\nWhat I took from it\n\n\n\n\nEconometrics II\nSpring 2026\n(A sentence on the main skill you gained)\n\n\nMicroeconomic Theory\nFall 2025\n(A sentence)\n\n\nMacroeconomic Theory\nFall 2025\n(A sentence)"
-  },
-  {
-    "objectID": "courses.html#completed-undergraduate",
-    "href": "courses.html#completed-undergraduate",
-    "title": "Courses",
-    "section": "Completed — undergraduate",
-    "text": "Completed — undergraduate\n(A short list of the courses that matter most for what you do now. You do not need to list everything.)\n\nCourse name\nCourse name\nCourse name"
-  },
-  {
-    "objectID": "courses.html#skills-these-built",
-    "href": "courses.html#skills-these-built",
-    "title": "Courses",
-    "section": "Skills these built",
-    "text": "Skills these built\n\nEconometrics — OLS and its extensions, panel methods, instrumental variables.\nProgramming — R, Stata, Python for cleaning, modeling, and reporting.\nCommunication — reproducible reports in Quarto; presenting results to non-specialists.\n\nWork from these courses lives under Research."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "More About Me",
-    "section": "",
-    "text": "##Hello! This is me"
-  },
-  {
-    "objectID": "about.html#hello",
-    "href": "about.html#hello",
-    "title": "More About Me",
-    "section": "",
-    "text": "(A few paragraphs about yourself: where you are from, what drew you to economics, and what you enjoy working on. Two to four short paragraphs is plenty — this is the page people read right after the home page.)"
-  },
-  {
-    "objectID": "about.html#how-i-got-here",
-    "href": "about.html#how-i-got-here",
-    "title": "More About Me",
-    "section": "How I got here",
-    "text": "How I got here\n(Your path: undergraduate studies, work or volunteering along the way, and what made you decide on graduate school in economics.)"
-  },
-  {
-    "objectID": "about.html#what-i-am-working-on",
-    "href": "about.html#what-i-am-working-on",
-    "title": "More About Me",
-    "section": "What I am working on",
-    "text": "What I am working on\n(What currently has your attention — a course, a research question, a skill you are building.)"
-  },
-  {
-    "objectID": "about.html#outside-of-economics",
-    "href": "about.html#outside-of-economics",
-    "title": "More About Me",
-    "section": "Outside of economics",
-    "text": "Outside of economics\n(Hobbies and interests. This is where you can point people to your Handcrafted page.)"
-  },
-  {
-    "objectID": "about.html#contact",
-    "href": "about.html#contact",
-    "title": "More About Me",
-    "section": "Contact",
-    "text": "Contact\nThe fastest way to reach me is by email at jjamp001@odu.edu."
-  },
-  {
-    "objectID": "resume.html",
-    "href": "resume.html",
-    "title": "Resume",
-    "section": "",
-    "text": "Download PDF"
-  },
-  {
-    "objectID": "resume.html#education",
-    "href": "resume.html#education",
-    "title": "Resume",
-    "section": "Education",
-    "text": "Education\nM.A. Economics — Old Dominion University, expected 20XX\nCoursework: econometrics, microeconomic theory, macroeconomic theory, applied data analysis.\nB.A./B.S. Your Field — Your University, 20XX\n(Honors, thesis title, or relevant coursework.)"
-  },
-  {
-    "objectID": "resume.html#experience",
-    "href": "resume.html#experience",
-    "title": "Resume",
-    "section": "Experience",
-    "text": "Experience\nJob title — Organization, 20XX–20XX\n\nWhat you did, with a number in it where you can.\nA second bullet.\n\nJob title — Organization, 20XX–20XX\n\nA bullet."
-  },
-  {
-    "objectID": "resume.html#research",
-    "href": "resume.html#research",
-    "title": "Resume",
-    "section": "Research",
-    "text": "Research\n\nProject title — one-line description. Read more"
-  },
-  {
-    "objectID": "resume.html#technical-skills",
-    "href": "resume.html#technical-skills",
-    "title": "Resume",
-    "section": "Technical Skills",
-    "text": "Technical Skills\n\n\n\n\n\n\n\nArea\nTools\n\n\n\n\nStatistical analysis\nR, Stata, Python\n\n\nData visualization\nggplot2, Tableau, matplotlib\n\n\nReporting\nQuarto, R Markdown, LaTeX\n\n\nOther\nExcel, SQL, Git"
-  },
-  {
-    "objectID": "resume.html#languages",
-    "href": "resume.html#languages",
-    "title": "Resume",
-    "section": "Languages",
-    "text": "Languages\nThai (native) · English (fluent)"
-  },
-  {
-    "objectID": "resume.html#awards-and-certifications",
-    "href": "resume.html#awards-and-certifications",
-    "title": "Resume",
-    "section": "Awards and Certifications",
-    "text": "Awards and Certifications\n\n(Award or certificate, year.)"
-  },
-  {
-    "objectID": "research/econometrics-iii/index.html",
-    "href": "research/econometrics-iii/index.html",
-    "title": "Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/index.html#introduction",
-    "href": "research/econometrics-iii/index.html#introduction",
-    "title": "Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/index.html#literature-review",
-    "href": "research/econometrics-iii/index.html#literature-review",
-    "title": "Title Here",
-    "section": "Literature Review",
-    "text": "Literature Review"
-  },
-  {
-    "objectID": "research/econometrics-iii/index.html#data",
-    "href": "research/econometrics-iii/index.html#data",
-    "title": "Title Here",
-    "section": "Data",
-    "text": "Data\n\nSources\nDescription\nSummary\n\n\n\nCode\n# Code here."
-  },
-  {
-    "objectID": "research/econometrics-iii/index.html#empirical-strategy",
-    "href": "research/econometrics-iii/index.html#empirical-strategy",
-    "title": "Title Here",
-    "section": "Empirical Strategy",
-    "text": "Empirical Strategy\n\\[\\text{Outcome}_{it} = \\alpha + \\delta D_{it} + X_{it}\\beta + \\epsilon_{it}\\]\nFor inline equations, only use a single dollar sign like: \\(\\overline{Y} = \\widehat{m}\\overline{X} + \\widehat{b}\\)."
-  },
-  {
-    "objectID": "research/econometrics-iii/index.html#results",
-    "href": "research/econometrics-iii/index.html#results",
-    "title": "Title Here",
-    "section": "Results",
-    "text": "Results\n\n\nCode\n2 + 2\n\n\n\nOutput\n\n\n[1] 4"
-  },
-  {
-    "objectID": "research/econometrics-iii/index.html#conclusion",
-    "href": "research/econometrics-iii/index.html#conclusion",
-    "title": "Title Here",
-    "section": "Conclusion",
-    "text": "Conclusion\nMarc Bellemare has a helpful Conclusion Formula in response to Dr. Head’s."
-  },
-  {
-    "objectID": "research/econometrics-iii/research-paper/index.html",
-    "href": "research/econometrics-iii/research-paper/index.html",
-    "title": "Your Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/research-paper/index.html#introduction",
-    "href": "research/econometrics-iii/research-paper/index.html#introduction",
-    "title": "Your Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/research-paper/index.html#literature-review",
-    "href": "research/econometrics-iii/research-paper/index.html#literature-review",
-    "title": "Your Title Here",
-    "section": "Literature Review",
-    "text": "Literature Review"
-  },
-  {
-    "objectID": "research/econometrics-iii/research-paper/index.html#data",
-    "href": "research/econometrics-iii/research-paper/index.html#data",
-    "title": "Your Title Here",
-    "section": "Data",
-    "text": "Data\n\nSources\nDescription\nSummary\n\n\n\nCode\n# Code here."
-  },
-  {
-    "objectID": "research/econometrics-iii/research-paper/index.html#empirical-strategy",
-    "href": "research/econometrics-iii/research-paper/index.html#empirical-strategy",
-    "title": "Your Title Here",
-    "section": "Empirical Strategy",
-    "text": "Empirical Strategy\n\\[\\text{Outcome}_{it} = \\alpha + \\delta D_{it} + X_{it}\\beta + \\epsilon_{it}\\]\nFor inline equations, only use a single dollar sign like: \\(\\overline{Y} = \\widehat{m}\\overline{X} + \\widehat{b}\\)."
-  },
-  {
-    "objectID": "research/econometrics-iii/research-paper/index.html#results",
-    "href": "research/econometrics-iii/research-paper/index.html#results",
-    "title": "Your Title Here",
-    "section": "Results",
-    "text": "Results\n\n\nCode\n2 + 2\n\n\n\nOutput\n\n\n[1] 4"
-  },
-  {
-    "objectID": "research/econometrics-iii/research-paper/index.html#conclusion",
-    "href": "research/econometrics-iii/research-paper/index.html#conclusion",
-    "title": "Your Title Here",
-    "section": "Conclusion",
-    "text": "Conclusion\nMarc Bellemare has a helpful Conclusion Formula in response to Dr. Head’s."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final Project.html",
-    "href": "research/econometrics-iii/Final Project.html",
-    "title": "Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final Project.html#introduction",
-    "href": "research/econometrics-iii/Final Project.html#introduction",
-    "title": "Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final Project.html#literature-review",
-    "href": "research/econometrics-iii/Final Project.html#literature-review",
-    "title": "Title Here",
-    "section": "Literature Review",
-    "text": "Literature Review"
-  },
-  {
-    "objectID": "research/econometrics-iii/Final Project.html#data",
-    "href": "research/econometrics-iii/Final Project.html#data",
-    "title": "Title Here",
-    "section": "Data",
-    "text": "Data\n\nSources\nDescription\nSummary\n\n\n\nCode\n# Code here."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final Project.html#empirical-strategy",
-    "href": "research/econometrics-iii/Final Project.html#empirical-strategy",
-    "title": "Title Here",
-    "section": "Empirical Strategy",
-    "text": "Empirical Strategy\n\\[\\text{Outcome}_{it} = \\alpha + \\delta D_{it} + X_{it}\\beta + \\epsilon_{it}\\]\nFor inline equations, only use a single dollar sign like: \\(\\overline{Y} = \\widehat{m}\\overline{X} + \\widehat{b}\\)."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final Project.html#results",
-    "href": "research/econometrics-iii/Final Project.html#results",
-    "title": "Title Here",
-    "section": "Results",
-    "text": "Results\n\n\nCode\n2 + 2\n\n\n\nOutput\n\n\n[1] 4"
-  },
-  {
-    "objectID": "research/econometrics-iii/Final Project.html#conclusion",
-    "href": "research/econometrics-iii/Final Project.html#conclusion",
-    "title": "Title Here",
-    "section": "Conclusion",
-    "text": "Conclusion\nMarc Bellemare has a helpful Conclusion Formula in response to Dr. Head’s."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final_Project.html",
-    "href": "research/econometrics-iii/Final_Project.html",
-    "title": "Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final_Project.html#introduction",
-    "href": "research/econometrics-iii/Final_Project.html#introduction",
-    "title": "Title Here",
-    "section": "",
-    "text": "For a “how to” on writing introductions, see Keith Head’s Introduction Formula."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final_Project.html#literature-review",
-    "href": "research/econometrics-iii/Final_Project.html#literature-review",
-    "title": "Title Here",
-    "section": "Literature Review",
-    "text": "Literature Review"
-  },
-  {
-    "objectID": "research/econometrics-iii/Final_Project.html#data",
-    "href": "research/econometrics-iii/Final_Project.html#data",
-    "title": "Title Here",
-    "section": "Data",
-    "text": "Data\n\nSources\nDescription\nSummary\n\n\n\nCode\n# Code here."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final_Project.html#empirical-strategy",
-    "href": "research/econometrics-iii/Final_Project.html#empirical-strategy",
-    "title": "Title Here",
-    "section": "Empirical Strategy",
-    "text": "Empirical Strategy\n\\[\\text{Outcome}_{it} = \\alpha + \\delta D_{it} + X_{it}\\beta + \\epsilon_{it}\\]\nFor inline equations, only use a single dollar sign like: \\(\\overline{Y} = \\widehat{m}\\overline{X} + \\widehat{b}\\)."
-  },
-  {
-    "objectID": "research/econometrics-iii/Final_Project.html#results",
-    "href": "research/econometrics-iii/Final_Project.html#results",
-    "title": "Title Here",
-    "section": "Results",
-    "text": "Results\n\n\nCode\n2 + 2\n\n\n\nOutput\n\n\n[1] 4"
-  },
-  {
-    "objectID": "research/econometrics-iii/Final_Project.html#conclusion",
-    "href": "research/econometrics-iii/Final_Project.html#conclusion",
-    "title": "Title Here",
-    "section": "Conclusion",
-    "text": "Conclusion\nMarc Bellemare has a helpful Conclusion Formula in response to Dr. Head’s."
-  },
-  {
-    "objectID": "index.html#welcome-im-a-graduate-student-in-economics-at-old-dominion-university-where-im-pursuing-my-m.a.-im-drawn-to-econometrics-economic-analytics-health-economics-and-business-analysis-essentially-any-place-where-data-can-help-explain-how-people-and-markets-behave.-along-the-way-ive-worked-in-data-analysis-marketing-analytics-competitive-intelligence-and-staffing-analytics-using-tools-like-excel-sql-r-tableau-and-avionté.",
-    "href": "index.html#welcome-im-a-graduate-student-in-economics-at-old-dominion-university-where-im-pursuing-my-m.a.-im-drawn-to-econometrics-economic-analytics-health-economics-and-business-analysis-essentially-any-place-where-data-can-help-explain-how-people-and-markets-behave.-along-the-way-ive-worked-in-data-analysis-marketing-analytics-competitive-intelligence-and-staffing-analytics-using-tools-like-excel-sql-r-tableau-and-avionté.",
-    "title": "Jeerawan Jampit",
-    "section": "",
-    "text": "“Creativity is thinking up new things. Innovation is doing new things.” - Theodore Levitt"
   },
   {
     "objectID": "index.html#welcome",
@@ -455,8 +21,22 @@
     "text": "I’m a graduate student in economics at Old Dominion University, where I’m pursuing my M.A. I’m drawn to econometrics, economic analytics, health economics, and business analysis — essentially, any place where data can help explain how people and markets behave. Along the way I’ve worked in data analysis, marketing analytics, competitive intelligence, and staffing analytics, using tools like Excel, SQL, R, Tableau, and Avionté.\n\n“Creativity is thinking up new things. Innovation is doing new things.” - Theodore Levitt"
   },
   {
-    "objectID": "courses.html#courses-m.a.-economics",
-    "href": "courses.html#courses-m.a.-economics",
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Econometric III\nDo Data Centers Change Household Electricity Bills? Evidence from the Mid-Atlantic, 2012 to 2021\nRead More\n\n\n\n\n\n\n\nEconometric I\nUnemployment Shocks and the Alternative-Credit Sector: A State-Level Time-Series Analysis of Virginia, 2012–2023\nRead More\n\n\n\n\n\n\n\nHealth Economics: A Global Perspective\nThe Economics of Malaria Prevention: A Global Cost-Benefit Analysis of Vaccination and Prevention Programs\nRead More\n\n\n\n\n\n\n\nAdvanced Macroecon Analysis\nWhat Factors Influence Economic Growth in Argentina? Focus on Trade Openness, Capital Formation, and Labor Market Conditions\nRead More\n\n\n\n\n\n\n\nMedical and Science Media (Thai)\nThe design of an interactive E-book providing high school pupils with knowledge on Covid-19\nRead More"
+  },
+  {
+    "objectID": "courses.html",
+    "href": "courses.html",
+    "title": "Courses",
+    "section": "",
+    "text": "Mathematical Economics\nEconomics Analytics\nAdvanced Microeconomics Analysis\nAdvanced Macroeconomic Analysis - Course Project\nHealth Economics: A Global Perspective - Course Project\nSupply Chain management - Course Project\nPrescriptive Analytics of Management Science - Course Project\nEconometrics I - Course Project\nEconometrics II - Course Project\nEconometrics III - Course Project\nResearch Methods (Capstone) - Course Project"
+  },
+  {
+    "objectID": "courses.html#m.a.-economics",
+    "href": "courses.html#m.a.-economics",
     "title": "Courses",
     "section": "",
     "text": "Mathematical Economics\nEconomics Analytics\nAdvanced Microeconomics Analysis\nAdvanced Macroeconomic Analysis - Course Project\nHealth Economics: A Global Perspective - Course Project\nSupply Chain management - Course Project\nPrescriptive Analytics of Management Science - Course Project\nEconometrics I - Course Project\nEconometrics II - Course Project\nEconometrics III - Course Project\nResearch Methods (Capstone) - Course Project"
@@ -469,10 +49,17 @@
     "text": "Courses (Online)\nBusiness Analytics with Excel - Johns Hopkins University\n\nBusiness Analytics with Excel: Elementary to Advanced - Certificate\nBusiness Analytics with Excel: Intermediate to Advanced\nAdvanced Business Analytics: Excel Optimization & Simulation\n\nGoogle Digital Marketing & E-commerce\n\nFoundations of Digital Marketing and E-commerce - Certificate\nAttract and Engage Customers with Digital Marketing - Certificate\nFrom Likes to Leads: Interact with Customers Online\n\nIntroduction to Healthcare - Stanford University\n\nIntroduction to Healthcare - Certificate"
   },
   {
-    "objectID": "courses.html#m.a.-economics",
-    "href": "courses.html#m.a.-economics",
-    "title": "Courses",
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "More About Me",
     "section": "",
-    "text": "Mathematical Economics\nEconomics Analytics\nAdvanced Microeconomics Analysis\nAdvanced Macroeconomic Analysis - Course Project\nHealth Economics: A Global Perspective - Course Project\nSupply Chain management - Course Project\nPrescriptive Analytics of Management Science - Course Project\nEconometrics I - Course Project\nEconometrics II - Course Project\nEconometrics III - Course Project\nResearch Methods (Capstone) - Course Project"
+    "text": "##Hello! This is me"
+  },
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Download PDF"
   }
 ]
