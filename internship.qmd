@@ -1,5 +1,365 @@
 ---
-title: "Internship"
-subtitle: "Applied work outside the classroom"
+title: "Internship Experience Portfolio"
+subtitle: "Business Analyst Intern · Integrity Staffing Services · Summer 2026"
 toc: true
+toc-depth: 2
 ---
+
+```{=html}
+<style>
+.hero {
+  background: linear-gradient(135deg, #eef3f1 0%, #f7f6f2 100%);
+  border: 1px solid #e3e6e3;
+  border-radius: 10px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 2.4rem;
+}
+.hero p { margin-bottom: 1rem; }
+.hero p:last-child { margin-bottom: 0; }
+
+.btn-fill, .btn-ghost {
+  display: inline-block;
+  border-radius: 100px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.45rem 1.1rem;
+  margin-right: 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.btn-fill { background: #1f5c4d; border: 1px solid #1f5c4d; color: #fff; }
+.btn-fill:hover { background: #17493d; color: #fff; text-decoration: none; }
+.btn-ghost { border: 1px solid #1f5c4d; color: #1f5c4d; }
+.btn-ghost:hover { background: #1f5c4d; color: #fff; text-decoration: none; }
+
+.panel {
+  border: 1px solid #dfe4e1;
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  margin: 1.4rem 0;
+}
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+.panel h3 { font-size: 1.15rem; margin-top: 0; }
+
+.fill-box {
+  background: #1f5c4d;
+  color: #fff;
+  border-radius: 10px;
+  padding: 1.3rem 1.6rem;
+  margin: 1.4rem 0;
+}
+.fill-box h3 { color: #fff; font-size: 1.1rem; margin-top: 0; }
+.fill-box strong { color: #fff; }
+.fill-box > :last-child { margin-bottom: 0; }
+
+.quote-box {
+  background: #1f5c4d;
+  color: #fff;
+  border-radius: 10px;
+  padding: 1.5rem 1.8rem;
+  margin: 1.6rem 0 2rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.quote-box p { margin: 0; }
+
+.obj-card {
+  border: 1px solid #dfe4e1;
+  border-radius: 10px;
+  padding: 1.2rem 1.3rem;
+  height: 100%;
+}
+.obj-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.7rem;
+  line-height: 1.35;
+}
+.obj-card .num {
+  display: inline-block;
+  background: #e4ece9;
+  color: #1f5c4d;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.55rem;
+  margin-right: 0.45rem;
+  vertical-align: 1px;
+}
+.obj-card p { font-size: 0.93rem; margin-bottom: 0.6rem; }
+.obj-card p:last-child { margin-bottom: 0; }
+
+.goals p { margin-bottom: 1rem; }
+
+.pdf-frame {
+  width: 100%;
+  height: 780px;
+  border: 1px solid #dfe4e1;
+  border-radius: 8px;
+}
+@media (max-width: 575px) { .pdf-frame { height: 480px; } }
+</style>
+```
+
+::: hero
+My summer internship at Integrity Staffing Services helped me connect graduate
+economics, data analysis, and business communication in a professional setting.
+This page documents my responsibilities, the work I completed, my learning
+objectives, and my reflections.
+
+<a class="btn-fill" href="#internship-description">Explore my experience</a>
+<a class="btn-ghost" href="https://drive.google.com/file/d/1y7qoiif3lV-_lnfBYeyL-EvjLBc7z7Fg/view?usp=drive_link" target="_blank" rel="noopener">View resume</a>
+:::
+
+## Introduction and Career Focus
+
+::: panel
+I'm pursuing a Master of Arts in Economics at Old Dominion University, where I'm
+building on hands-on experience in data analytics, data visualization, and marketing
+analytics. I specialize in business and data analysis — taking messy, real-world
+operational data and turning it into clear metrics, sharp visuals, and
+recommendations leaders can act on.
+
+My experience is hands-on, end to end. As a Graduate Research Assistant in ODU's
+School of Public Service, I built and analyzed a dataset covering 391 Public
+Administration and Public Policy graduate programs nationwide. I scoped the question,
+collected and cleaned the data myself, ran the statistical analysis, and delivered
+findings on curriculum, enrollment, and demographic trends that leadership used for
+positioning decisions. Before that, I spent several years as a social media analyst
+for a manufacturing company in Thailand, owning the reporting on engagement, lead
+conversion, and campaign performance, and translating it into recommendations the
+marketing team acted on weekly. Two very different environments — academic research
+and commercial marketing — taught me the same thing: the analysis only matters if the
+decision-maker can understand it and act on it.
+
+I work primarily in **SQL, R, advanced Excel, and Tableau**, and I care about the
+unglamorous parts of analytics — data cleaning, consistent definitions, and
+documentation — because those are what make a report trustworthy.
+:::
+
+## Post-Graduation Professional Goals
+
+::: goals
+**Short term (0–2 years).** Join a business or data analyst team where I own recurring
+reporting and partner directly with operations, sales, or recruiting stakeholders. I
+want to work in an environment where analysts sit close to the business rather than
+behind a request queue.
+
+**Medium term (2–5 years).** Grow into a senior analyst role with responsibility for
+KPI frameworks and dashboard architecture — defining how a team measures itself, not
+just reporting the numbers. I plan to deepen my technical skill set in SQL and in
+Power BI / Tableau, and to build stronger domain expertise in the supply chain
+industry.
+
+**Long term.** Move toward an analytics leadership position where I can build
+reporting systems and mentor junior analysts, combining my economics training with
+applied business analytics.
+:::
+
+::: panel
+### How this internship fits
+
+Working at Integrity Staffing Services put me inside the decision-making loop of a
+real operating business. I saw how KPIs are negotiated between teams, how data quality
+problems become reporting problems, and how leadership makes decisions based on data —
+which showed me just how important data accuracy is to a business. What I value about
+this company is the leadership's willingness to adapt and adopt AI solutions in the
+workplace, keeping the company aligned with where the industry is heading. That is the
+exact environment I want to build a career in.
+:::
+
+## CPT Learning Objectives
+
+Because this internship is part of my Curricular Practical Training experience, my
+objectives connect academic learning with practical business analysis responsibilities.
+
+:::::: {.grid}
+
+::::: {.g-col-12 .g-col-md-6}
+::: obj-card
+#### [01]{.num} Apply quantitative and statistical training to a live business dataset.
+
+*Goal:* Move from clean classroom datasets to real operational data with missing
+values, duplicates, and inconsistent entry.
+
+*Outcome:* Worked directly in Avionté staffing software data — candidate records, job
+orders, client activity, and placement outcomes — cleaning and organizing records to
+improve reporting accuracy.
+:::
+:::::
+
+::::: {.g-col-12 .g-col-md-6}
+::: obj-card
+#### [02]{.num} Build and interpret a KPI framework for a real organization.
+
+*Goal:* Understand how business metrics are defined, disputed, and standardized across
+departments.
+
+*Outcome:* Collaborated with sales, recruiting, and leadership to adjust KPI
+definitions so each team's metrics reflected its own goals rather than a single
+generic standard.
+:::
+:::::
+
+::::: {.g-col-12 .g-col-md-6}
+::: obj-card
+#### [03]{.num} Communicate analytical findings to a non-technical audience.
+
+*Goal:* Deliver summaries that supervisors can act on without needing the underlying
+analysis explained.
+
+*Outcome:* Produced recurring summaries of key staffing metrics for supervisors and
+the leadership team.
+:::
+:::::
+
+::::: {.g-col-12 .g-col-md-6}
+::: obj-card
+#### [04]{.num} Observe strategic technology decision-making.
+
+*Goal:* Understand how organizations evaluate new tools and automation.
+
+*Outcome:* Attended augmented AI roadmap meetings where leadership assessed custom AI
+tools for reducing manual workload and operating costs.
+:::
+:::::
+
+::::::
+
+## Internship Description
+
+### The Company
+
+**Integrity Staffing Services** — Virginia Beach. Integrity Staffing Services is a
+staffing and recruiting firm serving employers in the Hampton Roads region, connecting
+candidates with client companies across shipbuilding and repair, heavy industrial,
+light industrial, and professional sectors. The business runs on the flow of people
+through a pipeline: applicants come in, recruiters qualify them, sales teams open job
+orders with clients, and placements close the loop. Nearly every operational question
+the company asks is, at heart, a data question about that pipeline.
+
+::: fill-box
+### My role
+
+**Business Analyst Intern** · May 2026 – August 2026
+
+I supported the leadership, recruiting, and sales teams with reporting, data quality,
+and process documentation, working primarily inside Avionté, the company's staffing
+management platform.
+:::
+
+::: panel
+### Duties and responsibilities
+
+- ***Reporting and data tracking.*** Used Avionté to support reporting and analysis of
+  candidate pipelines, job orders, client activity, and placement outcomes —
+  identifying trends in applicant flow and recruiting activity.
+- ***Data cleaning.*** Cleaned and organized candidate, client, and job order records
+  to improve reporting accuracy and make downstream analysis reliable.
+- ***Executive summaries.*** Worked with the leadership team to summarize key staffing
+  metrics for supervisors in a consistent, readable format.
+- ***Cross-functional collaboration.*** Partnered with sales, recruiting, and
+  leadership to align on KPI definitions across teams.
+- ***Process documentation.*** Mapped recruiting and placement workflows in Avionté and
+  flagged opportunities to improve efficiency and data consistency.
+- ***Strategic meetings.*** Participated in augmented AI roadmap sessions evaluating
+  custom AI tooling for reducing manual workload and operating costs.
+:::
+
+### Outcomes
+
+- Delivered cleaner, more reliable staffing data that leadership could use for
+  decision-making.
+- Helped produce a KPI structure that each department recognized as fair to its own
+  goals — a prerequisite for any metric actually being used.
+- Created workflow documentation that gives the company a written baseline for process
+  improvement and onboarding.
+- Gained working proficiency in an enterprise staffing platform and in the operational
+  metrics of the staffing industry.
+
+## Reflection on My Experience
+
+This reflection describes my learning and development during the summer 2026
+internship.
+
+::: quote-box
+"My most important takeaway is that strong analysis is not only about producing the
+correct result. It is also about understanding the business need, validating the work,
+and communicating the result so that others can act on it."
+:::
+
+::: panel
+### What I learned
+
+The most useful thing I learned this summer had very little to do with statistics. It
+was that a **metric is a negotiation before it is a number.** When I started working on
+KPIs, I assumed the hard part would be calculating them correctly. The hard part was
+actually getting sales, recruiting, and leadership to agree on what each measure meant,
+because each team's version was reasonable from where they sat. Sitting in those
+conversations changed how I think about analysis. Now, before I build anything, I ask
+who will be judged by this number and whether they would recognize themselves in it.
+
+I also learned how much of business analysis is data quality work. In coursework, the
+dataset arrives clean. At Integrity, the accuracy of a report about placements depended
+on whether a recruiter had entered a record consistently three weeks earlier. Cleaning
+candidate, client, and job order data was not preparation for the real work. It was the
+real work, and it was the part that most directly improved what leadership could trust.
+
+Attending the augmented AI roadmap meetings gave me a perspective I did not expect to
+get as an intern. Watching leadership weigh custom AI tools against manual workload and
+operating cost showed me that technology decisions are business cases first and
+technical questions second.
+:::
+
+::: panel
+### Challenges
+
+**Learning an enterprise system from the inside.** Avionté is built around staffing
+industry logic that I had no prior exposure to: job orders, submittals, placements. For
+the first three weeks, I could not tell whether a number looked wrong or whether I
+simply misunderstood the field. I worked through it by shadowing supervisors, asking
+for a walkthrough, and writing down definitions as I learned them, which later fed into
+my workflow documentation.
+
+**Inconsistent data.** Working with records entered by many people over time meant
+constantly deciding what to correct, what to flag, and what to leave alone. I learned to
+document my cleaning decisions rather than silently fixing things, so that anyone
+reading the report later could see what had been changed.
+
+**Speaking to a business audience.** Supervisors needed the conclusion and the one
+number that mattered. Learning to cut a summary down to what someone will actually read
+was uncomfortable at first, and it is probably the skill that improved most.
+:::
+
+::: panel
+### Key takeaways
+
+1. **Data quality is the analysis.** The credibility of every report traces back to how
+   the underlying records were entered and cleaned.
+2. **Definitions before dashboards.** A metric no one agrees on will not be used, no
+   matter how well it is visualized.
+3. **Write it down.** Documenting workflows and cleaning decisions turned my individual
+   knowledge into something the company keeps after my internship ends.
+4. **Proximity to the business matters.** Being in the room for roadmap and KPI
+   conversations taught me more about analytics than any single report I produced.
+5. **This is the work I want.** The internship confirmed that I want a business analyst
+   role where I sit close to operations and own the reporting that people actually use.
+
+:::
+
+## Resume
+
+My resume summarizes my education, analytical skills, research experience, marketing
+analytics background, and selected economic analytics projects. You can also read it as
+a [web page](resume.qmd).
+
+```{=html}
+<iframe class="pdf-frame"
+        src="https://drive.google.com/file/d/1y7qoiif3lV-_lnfBYeyL-EvjLBc7z7Fg/preview"
+        allow="autoplay"
+        title="Jeerawan Jampit resume"></iframe>
+```
+
+<a class="btn-ghost" href="https://drive.google.com/file/d/1y7qoiif3lV-_lnfBYeyL-EvjLBc7z7Fg/view?usp=drive_link" target="_blank" rel="noopener">Open resume in Google Drive</a>

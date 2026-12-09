@@ -483,7 +483,7 @@ Table&nbsp;1: Data sources
 <span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="fu">datasummary_df</span>(<span class="fu">as_text</span>(grp_tab))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="tbl-groups" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fold.output="false" data-layout-align="center">
+<div id="tbl-groups" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center" data-fold.output="false">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-groups-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Number of PUMAs in each group, by treatment version
@@ -819,7 +819,7 @@ Figure&nbsp;3: The groups with the 5-mile buffer. Blue squares are years before 
 <span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>                      <span class="at">N =</span> <span class="fu">format</span>(sum_tab[, <span class="st">"n"</span>], <span class="at">big.mark =</span> <span class="st">","</span>))</span>
 <span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="fu">datasummary_df</span>(<span class="fu">as_text</span>(sum_tab))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="tbl-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fold.output="false" data-layout-align="center">
+<div id="tbl-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center" data-fold.output="false">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: Summary statistics, households that pay their own electricity bill, 2012 to 2021, weighted by WGTP
@@ -1122,7 +1122,7 @@ Figure&nbsp;6: Average monthly electricity bill by state, 2021 dollars
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">datasummary_df</span>(<span class="fu">as_text</span>(bal))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="tbl-balance" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fold.output="false" data-layout-align="center">
+<div id="tbl-balance" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center" data-fold.output="false">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-balance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;4: Treated and control PUMAs in 2012, before any treatment, 5-mile buffer
@@ -1561,7 +1561,7 @@ Figure&nbsp;8: Causal diagram.
 <span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>             <span class="at">fmt =</span> <span class="dv">3</span>, <span class="at">stars =</span> <span class="cn">TRUE</span>, <span class="at">gof_map =</span> <span class="st">"nobs"</span>, <span class="at">add_rows =</span> extra,</span>
 <span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>             <span class="at">notes =</span> <span class="fu">c</span>(<span class="st">"Outcome: log of the average monthly bill in a PUMA and year. A coefficient times 100 is about the percent change."</span>, <span class="st">"Standard errors clustered by PUMA in parentheses. Weighted by ACS household weights."</span>, <span class="st">"Control group: PUMAs whose first data center opens after 2021. Fewer controls: without home age, commute and work from home."</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="tbl-results" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fold.output="false" data-layout-align="center">
+<div id="tbl-results" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center" data-fold.output="false">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;5: Effect of a nearby data center on the log of the monthly electricity bill
@@ -1752,7 +1752,7 @@ Figure&nbsp;9: Event study. Each point is the percent change in bills compared w
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(plac_tab) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="fu">datasummary_df</span>(<span class="fu">as_text</span>(plac_tab))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="tbl-placebo" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fold.output="false" data-layout-align="center">
+<div id="tbl-placebo" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center" data-fold.output="false">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-placebo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6: Placebo: average change in yearly other-fuel cost after a data center opens
@@ -1913,7 +1913,7 @@ Figure&nbsp;10: Placebo estimates with 95% confidence intervals. Points near zer
 <span id="cb19-45"><a href="#cb19-45" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(check_tab) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
 <span id="cb19-46"><a href="#cb19-46" aria-hidden="true" tabindex="-1"></a><span class="fu">datasummary_df</span>(<span class="fu">as_text</span>(check_tab))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="tbl-checks" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fold.output="false" data-layout-align="center">
+<div id="tbl-checks" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center" data-fold.output="false">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;7: Sun and Abraham average effect after opening, same control group, PUMA and year fixed effects and ACS weights.
