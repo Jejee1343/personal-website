@@ -1,8 +1,6 @@
 project:
   type: website
   output-dir: docs
-  resources:
-    - research/econometrics-iii/Final_Project.html
 
 website:
   title: "Jeerawan Jampit"

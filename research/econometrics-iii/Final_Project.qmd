@@ -1,0 +1,931 @@
+---
+title: "Do Data Centers Change Household Electricity Bills?"
+subtitle: "Evidence from the Mid-Atlantic, 2012 to 2021"
+author: "Jeerawan Jampit"
+institute: "Old Dominion University"
+format:
+  html:
+    code-tools: true
+    code-fold: true
+    code-summary: "Code"
+    code-copy: hover
+    tbl-cap-location: top
+    fig-cap-location: bottom
+toc: true
+editor: source
+---
+
+```{r setup, include=FALSE}
+# DO NOT EDIT THIS
+
+# Data stays in the original Final Project folder; only results are cached here.
+knitr::opts_knit$set(root.dir = "/Users/jeerawanjampit/Desktop/Econometrics III/Final Project")
+
+
+knitr::opts_chunk$set(fig.align = 'center')
+knitr::opts_chunk$set(out.width = '90%')
+knitr::opts_chunk$set(results = 'hold')
+knitr::opts_chunk$set(fig.show = 'hold')
+knitr::opts_chunk$set(error = TRUE)
+knitr::opts_chunk$set(warning = FALSE)
+knitr::opts_chunk$set(message = FALSE)
+par(mar = c(4.1, 4.1, 1.1, 4.1))
+
+hooks = knitr::knit_hooks$get()
+hook_foldable = function(type) {
+  force(type)
+  function(x, options) {
+    res = hooks[[type]](x, options)
+
+    if (isFALSE(options[[paste0("fold.", type)]])) return(res)
+
+    paste0(
+      "<details open><summary>", gsub("^p", "P", gsub("^o", "O", type)), "</summary>\n\n",
+      res,
+      "\n\n</details>"
+    )
+  }
+}
+
+knitr::knit_hooks$set(
+  output = hook_foldable("output"),
+  plot = hook_foldable("plot")
+)
+```
+
+## Introduction
+
+Data centers are the facilities that run cloud computing and artificial intelligence, and they are among the most electricity-intensive buildings in the economy. A single large data center can use as much power as a small city. In 2024, data centers used about 4.5% of all electricity in the United States (Watten, Bistline, and Blanford 2026), and a report for the U.S. Department of Energy expects this share to reach between 6.7% and 12% by 2028 (Shehabi et al. 2024). Northern Virginia is the largest data center market in the world, and many new sites have opened across the Mid-Atlantic over the past decade.
+
+This growth has raised public concern that data centers increase the electricity bills of ordinary households. About 70% of Americans say they oppose a data center being built near them (Watten, Bistline, and Blanford 2026), and some states and local governments have tried to limit new sites. The economic effect, however, is ambiguous. A data center is a very large new customer, so it can help pay the fixed costs of the grid, such as power lines, and lower the share of those costs left to each household. At the same time, large new demand can force a utility to build new power plants and lines, which raises costs for all customers.
+
+**My hypothesis is that household bills fall after a data center opens nearby.** Electricity rates are set to recover the cost of the grid, and much of that cost is fixed: power lines and substations cost about the same whether they carry little power or a great deal. When a very large customer joins, it pays part of these fixed costs, and the share left to each household declines. This is the economies of scale argument in Watten, Bistline, and Blanford (2026). The opposing force is that large new demand can require new generation and transmission, and if the utility passes these costs on to all customers, bills rise, as Meeks et al. (2026) find. The null hypothesis is that bills do not change.
+
+**This paper asks: do household electricity bills change after a data center opens nearby?** To answer this question, I use household survey data from the American Community Survey for 367 areas in eight Mid-Atlantic states from 2012 to 2021, combined with the location and opening year of 383 data centers. Because data centers open in different years in different places, I use a staggered difference-in-differences design with the Sun and Abraham (2021) estimator. I compare areas where a data center opens with areas whose first data center opens only after 2021. These control areas are a close match because they also attract data centers, only later.
+
+I find **no evidence that a nearby data center changes household electricity bills**. In my main specification, bills rise by about 0.7% after a data center opens, or about \$1 a month, and the estimate is not statistically significant. With a narrower definition of "nearby," bills fall by about 2%, which is also not significant. The years before opening show no difference in trends, which supports the research design. My confidence intervals rule out increases larger than about \$4 a month, so they rule out large local effects, but not the small effects of about \$3 a month found in national studies. Homes that heat with electricity, which buy the most power, do not react more, and the results hold without the COVID year 2021. These results suggest that, at least before 2021, a new data center did not cause a large change in the bills of the households living near it.
+
+## Literature Review
+
+Two recent papers study directly how data centers affect electricity prices, and they reach opposite conclusions.
+
+Watten, Bistline, and Blanford (2026) study the whole United States from 2015 to 2024 with an instrumental variables approach. They find that data centers slightly **lowered** average retail electricity rates: a doubling of data center capacity reduces residential prices by about 3.5%. They attribute this to economies of scale, since the grid has large fixed costs and the cost per unit falls as total demand grows. They also caution that this effect could reverse if the grid becomes short of capacity.
+
+Meeks, Pless, Qi, and Wang (2026) link data center entry from 2010 to 2024 to the prices, investments and regulation of each electric utility. They find the opposite: data center entry **raises** residential rates by about 2.1%. The effect is concentrated among investor-owned utilities, where average rates rise by about 5.6%. In their account, utilities build new infrastructure and pass the cost on to customers, although the increase is smaller where existing capacity is used more fully.
+
+Other work helps explain why the effect can go in either direction. The idea that more demand can lower prices goes back to Christensen and Greene (1976), who show that electricity generation has economies of scale. More recently, Wiser et al. (2025) study why retail electricity prices changed across U.S. states. They find that from 2019 to 2024, the states with the fastest growth in electricity demand usually saw prices fall after adjusting for inflation, while states where demand fell often saw prices rise. This pattern fits the idea that more sales spread a utility's fixed costs more thinly. Knittel, Senga, and Wang (2025) model the power grid in three regions, including the Mid-Atlantic, and show that data centers that shift some of their work away from peak hours lower system costs. Together, these studies suggest that the effect of a data center depends on whether it mainly helps pay for existing grid costs or mainly forces new investment.
+
+This paper differs from earlier work in three ways. First, both main papers use prices at the state or utility level, while I use the **bills of individual households**. A bill is what a household actually pays, so it is the most direct measure of the burden on consumers. Second, I study **local** effects: I ask whether households living near a new data center are affected, rather than a whole state. Third, I focus on the Mid-Atlantic, the region with the largest concentration of data centers in the country.
+
+Methodologically, this paper builds on the recent literature on difference-in-differences with staggered treatment timing. Goodman-Bacon (2021) shows that the standard two-way fixed effects estimator can be biased when units are treated in different years, because it uses already treated units as controls. Sun and Abraham (2021) propose an estimator that avoids this problem, and I use it as my main method.
+
+## Data
+
+### Sources
+
+The American Community Survey (ACS) is a large annual survey of U.S. households. Its Public Use Microdata Sample (PUMS) reports the answers of individual households, including how much each pays for electricity per month. The smallest geographic unit in the PUMS is the Public Use Microdata Area (PUMA), which contains at least 100,000 people. The Census Bureau did not release a standard 1-year file for 2020 because of COVID, so 2020 is missing from the data.
+
+@tbl-sources lists all data sources.
+
+: Data sources {#tbl-sources}
+
+| Data | Source | What I use |
+|:---|:---|:---|
+| Household bills | ACS PUMS 1-year files, U.S. Census Bureau | Monthly electricity cost `ELEP`, yearly other-fuel cost `FULP`, household traits, 2012 to 2019 and 2021 |
+| Areas | Integrated Public Use Microdata Series (IPUMS) 2010 PUMA boundary files | 367 PUMAs in VA, MD, DE, DC, PA, NJ, WV and NC |
+| Data centers | Integrated Multisector Multiscale Modeling (IM3) Data Center Atlas, Pacific Northwest National Laboratory | 383 sites with their location |
+| Opening years | OpenStreetMap edit history | The first year each site appears on the map |
+| Inflation | Consumer Price Index, Bureau of Labor Statistics | All dollars in 2021 terms |
+
+I kept only households that pay their own electricity bill, which left about 1.68 million households. I weighted every average with the ACS household weight `WGTP`, so that each household counts for the number of homes it represents, and I converted all dollar amounts to 2021 dollars with the Consumer Price Index (CPI).
+
+These data are well suited to the question for two reasons. First, they measure what households actually pay rather than an average price. Second, they are large and available every year, so the same areas can be followed before and after a data center opens. Their main weakness is that bills are reported by households and rounded, and they cover the whole month, so the price of electricity cannot be separated from the amount a home uses.
+
+```{r}
+#| label: data
+
+library(fixest)
+library(modelsummary)
+library(sf)
+sf_use_s2(FALSE)
+
+options(scipen = 999)
+
+# turn numbers into text, so tables show them as they are, without extra zeros
+as_text <- function(tab) {
+  for (v in colnames(tab)) {
+    if (is.numeric(tab[[v]])) {
+      tab[[v]] <- ifelse(is.na(tab[[v]]), "", format(tab[[v]], big.mark = ",", trim = TRUE))
+    }
+  }
+  return(tab)
+}
+
+# households & data centers
+hh <- readRDS(file = "data/analysis_households.rds")
+dc <- readRDS(file = "data/datacenters_with_puma.rds")
+
+# 2021 dollars.
+cpi <- data.frame(year = c(2012:2019, 2021),
+                  cpi  = c(229.594, 232.957, 236.736, 237.017, 240.007,
+                           245.120, 251.107, 255.657, 270.970))
+hh$defl   <- cpi$cpi[cpi$year == 2021] / cpi$cpi[match(hh$year, cpi$year)]
+hh$bill21 <- hh$ele_real * hh$defl
+hh$fuel21 <- hh$fuel_real * hh$defl
+
+# household variables
+hh$elec_heat <- ifelse(hh$HFL %in% 3, 1, 0)
+hh$single    <- ifelse(hh$BLD %in% c(2, 3), 1, 0)
+hh$owner     <- ifelse(hh$TEN %in% c(1, 2), 1, 0)
+hh$pays_fuel <- ifelse(!is.na(hh$fuel21), 1, 0)
+hh$value21   <- ifelse(hh$owner == 1, hh$VALP * hh$defl, NA)
+
+# age of the home
+hh$new_home <- ifelse(hh$YBL %in% 8:30 | hh$YRBLT %in% 2000:2025, 1, 0)
+
+# commute time and wfh
+hd <- read.csv(file = "data/head_commute_wfh.csv", colClasses = c(SERIALNO = "character"))
+hd$key <- paste(hd$year, sprintf("%02d", hd$ST), hd$SERIALNO, sep = "_")
+rowz <- match(hh$key, hd$key)
+hh$head_commute <- hd$JWMNP[rowz] 
+hh$head_wfh <- ifelse(hd$JWTR[rowz] %in% 11 | hd$JWTRNS[rowz] %in% 11, 1, 0)
+
+ele <- hh[!is.na(hh$bill21), ]
+```
+
+### Treatment: a buffer around each PUMA
+
+I defined a PUMA as **treated** from the first year a data center opened inside the PUMA or within 5 miles of its border. To do this, I drew a 5-mile buffer around the boundary of each PUMA and identified the data centers that fall inside it. @fig-steps shows the four steps.
+
+I used a buffer because electricity is priced for an entire utility service area, not for a single PUMA, so a data center just across the border can also affect the PUMA. As an alternative, I also built a narrower version that uses only the PUMA boundary, with no buffer.
+
+```{r}
+#| label: tbl-groups
+#| fold.output: false
+#| tbl-cap: "Number of PUMAs in each group, by treatment version"
+
+im3 <- read.csv(file = "data_centers.csv", colClasses = c(id = "character"))
+dc$lon <- im3$lon[match(dc$id, im3$id)]
+dc$lat <- im3$lat[match(dc$id, im3$id)]
+dc <- dc[!is.na(dc$lon) & !is.na(dc$open_yr), ]
+
+statez_fips <- c("51", "24", "10", "11", "42", "34", "54", "37")
+puma10 <- read_sf("ipums_puma_2010/ipums_puma_2010.shp")
+puma_map <- puma10[puma10$STATEFIP %in% statez_fips, ]
+puma_map$puma_id <- paste(puma_map$STATEFIP, puma_map$PUMA, sep = "")
+
+puma_s <- st_make_valid(st_simplify(puma_map, dTolerance = 100))
+dc_pts <- st_transform(st_as_sf(dc, coords = c("lon", "lat"), crs = 4326),
+                       crs = st_crs(puma_map))
+
+# first opening year among the sites inside each shape, NA if none ever opens there
+first_inside <- function(shapes) {
+  hits <- st_intersects(shapes, dc_pts)
+  out <- rep(NA, length(hits))
+  for (i in 1:length(hits)) {
+    if (length(hits[[i]]) > 0) {
+      out[i] <- min(dc$open_yr[hits[[i]]])
+    }
+  }
+  return(out)
+}
+
+mile <- 1609.344
+buf <- data.frame(puma_id = puma_map$puma_id)
+buf$treat_border <- first_inside(shapes = puma_s)
+buf$treat_b5     <- first_inside(shapes = st_buffer(puma_s, dist = 5 * mile))
+buf$treat_b15    <- first_inside(shapes = st_buffer(puma_s, dist = 15 * mile))
+
+# msa clusters
+cw <- read.csv(file = "data/msa_puma_crosswalk.csv")
+cw$puma_id <- paste(sprintf("%02d", cw$st), sprintf("%05d", cw$puma), sep = "")
+cw <- cw[order(cw$puma_id, -cw$inter_pop), ]
+cw <- cw[!duplicated(cw$puma_id), ]
+buf$msa <- cw$msa_title[match(buf$puma_id, cw$puma_id)]
+buf$cluster <- ifelse(is.na(buf$msa), paste("rural", buf$puma_id), buf$msa)
+
+# a whole msa is treated in the first year
+dc$cluster <- buf$cluster[match(dc$puma_id, buf$puma_id)]
+first_msa <- aggregate(x = list(yr = dc$open_yr), by = list(cluster = dc$cluster), FUN = min)
+buf$treat_msa <- first_msa$yr[match(buf$cluster, first_msa$cluster)]
+
+
+groupz <- c("treated 2013-2020", "after 2021", "never", "already treated", "edge cohort")
+group_of <- function(ty) {
+  g <- ifelse(is.na(ty), "never",
+       ifelse(ty > 2021, "after 2021",
+       ifelse(ty < 2012, "already treated",
+       ifelse(ty %in% c(2012, 2021), "edge cohort", "treated 2013-2020"))))
+  return(g)
+}
+versionz <- c("treat_border", "treat_b5", "treat_b15", "treat_msa")
+version_namez <- c("PUMA border", "5-mile buffer", "15-mile buffer", "MSA cluster")
+
+grp_tab <- data.frame(Treatment = version_namez)
+for (g in groupz) {
+  grp_tab[[g]] <- sapply(versionz, function(v) sum(group_of(ty = buf[[v]]) == g))
+}
+datasummary_df(as_text(grp_tab))
+```
+
+```{r}
+#| label: fig-steps
+#| fig-cap: "How treatment is built."
+#| fig-height: 9
+
+group_colorz <- c("tomato", "goldenrod2", "gray88", "royalblue2", "gray55")
+puma_draw <- st_simplify(puma_map, dTolerance = 300)
+g5 <- group_of(ty = buf$treat_b5)
+buf5 <- st_buffer(st_geometry(puma_s), dist = 5 * mile)
+
+par(mfrow = c(2, 2), mar = c(0.5, 0.5, 2.5, 0.5))
+plot(st_geometry(puma_draw), col = "gray95", border = "gray60", lwd = 0.3, main = "Step 1: the 367 PUMAs")
+
+plot(st_geometry(puma_draw), col = "gray95", border = "gray60", lwd = 0.3, main = "Step 2: the 383 data centers")
+plot(st_geometry(dc_pts), add = TRUE, pch = 16, cex = 0.4)
+
+plot(st_geometry(puma_draw), col = "gray95", border = "gray60", lwd = 0.3, main = "Step 3: a 5-mile buffer around each PUMA")
+plot(buf5, add = TRUE, col = NA, border = rgb(t(col2rgb("springgreen4")) / 255, alpha = 0.5), lwd = 0.4)
+plot(st_geometry(dc_pts), add = TRUE, pch = 16, cex = 0.4)
+
+plot(st_geometry(puma_draw), col = group_colorz[match(g5, groupz)], border = "white", lwd = 0.3,
+     main = "Step 4: the group of each PUMA")
+plot(st_geometry(dc_pts), add = TRUE, pch = 16, cex = 0.4)
+legend("bottomright", legend = paste(groupz, sapply(groupz, function(g) sum(g5 == g)), sep = ", "),
+       fill = group_colorz, border = "gray40", bty = "n", cex = 0.75)
+```
+
+```{r}
+#| label: fig-buffer-zoom
+#| fig-cap: "Three examples of the 5-mile buffer. Blue: the PUMA. Green: the extra 5 miles. Dots: data centers."
+#| fig-height: 3.6
+
+ex_id   <- c("5151235", "5101301", "5151154")
+ex_name <- c("Richmond city", "Arlington north", "Norfolk northeast")
+par(mfrow = c(1, 3), mar = c(1.5, 0.5, 2.5, 0.5))
+for (i in 1:3) {
+  one <- puma_s[puma_s$puma_id == ex_id[i], ]
+  b5  <- st_buffer(one, dist = 5 * mile)
+  bb  <- st_bbox(st_buffer(one, dist = 7 * mile))
+  plot(st_geometry(puma_s), col = "gray96", border = "gray80", lwd = 0.4,
+       xlim = bb[c("xmin", "xmax")], ylim = bb[c("ymin", "ymax")], main = ex_name[i])
+  plot(st_geometry(st_difference(b5, st_geometry(one))), add = TRUE,
+       col = rgb(t(col2rgb("springgreen4")) / 255, alpha = 0.4), border = "springgreen4")
+  plot(st_geometry(one), add = TRUE, col = rgb(t(col2rgb("royalblue2")) / 255, alpha = 0.3), border = "royalblue2", lwd = 1.5)
+  plot(st_geometry(dc_pts), add = TRUE, pch = 16, cex = 0.7)
+  first <- buf$treat_b5[buf$puma_id == ex_id[i]]
+  mtext(text = ifelse(is.na(first), "no data center in the buffer", paste("first data center:", first)),
+        side = 1, line = 0.3, cex = 0.7)
+}
+```
+
+### Treatment and control groups
+
+```{r}
+#| label: fig-timeline
+#| fig-cap: "The groups with the 5-mile buffer. Blue squares are years before the first data center opens, red squares are years after. The treated row shows one example that opens in 2016."
+#| fig-height: 4
+
+yrz  <- c(2012:2019, 2021)
+labz <- c("Treated", "After 2021", "Never", "Already treated")
+nz   <- sapply(c("treated 2013-2020", "after 2021", "never", "already treated"), function(g) sum(g5 == g))
+rolez <- c("treatment group", "control group", "not used", "dropped")
+open_at <- c(2016, Inf, Inf, -Inf)  
+
+par(mar = c(5, 10, 1, 9))
+plot(x = c(0.5, 9.5), y = c(0.5, 4.5), type = "n", axes = FALSE, xlab = "", ylab = "")
+for (r in 1:4) {
+  y <- 5 - r
+  for (i in 1:9) {
+    rect(xleft = i - 0.45, ybottom = y - 0.3, xright = i + 0.45, ytop = y + 0.3, border = "white",
+         col = ifelse(yrz[i] >= open_at[r], "tomato", "royalblue2"))
+  }
+  mtext(text = paste(labz[r], "\n", nz[r], " PUMAs", sep = ""), side = 2, at = y, las = 1, line = 0.5, cex = 0.85)
+  mtext(text = rolez[r], side = 4, at = y, las = 1, line = 0.5, cex = 0.85, font = 2)
+}
+axis(side = 1, at = 1:9, labels = yrz, tick = FALSE, line = -0.8, cex.axis = 0.85)
+legend("bottom", horiz = TRUE, inset = -0.3, xpd = TRUE, bty = "n", cex = 0.85,
+       legend = c("before the first data center", "after it opens"), fill = c("royalblue2", "tomato"), border = NA)
+```
+
+| Group | Who | Role |
+|:---|:---|:---|
+| **Treated** | First data center in the buffer opens 2013 to 2020 | Treatment group |
+| **After 2021** | First data center in the buffer opens after 2021 | Control group |
+| **Never** | No data center in the buffer, ever | Not used |
+| **Already treated** | First data center opened before 2012 | Dropped, no year before treatment |
+| **Edge cohort** | First opening in 2012, or in 2021 | Dropped, no year before it in the data |
+
+The control group consists of PUMAs whose first data center opens **after 2021**. They have no data center during the sample years, so they show what would have happened to bills without one. They are a better comparison than PUMAs that never receive a data center, because they are places that data center developers also choose, only later. Areas that never receive a data center tend to be more rural and may follow different trends.
+
+@tbl-groups shows that this control group is small: 14 PUMAs with the 5-mile buffer and 6 with the PUMA boundary. With a 15-mile buffer or whole metropolitan areas, almost every area already has a data center, which leaves too few control PUMAs, so I do not use those versions.
+
+### Summary statistics
+
+```{r}
+#| label: panel
+#| code-summary: "Code: collapse households to PUMA-year weighted means"
+#| output: false
+
+# weighted mean of a column for every puma and year
+wmean_by <- function(data, col) {
+  keep <- !is.na(data[[col]])
+  top <- aggregate(x = list(top = data[[col]][keep] * data$WGTP[keep]),
+                   by = list(puma_id = data$puma_id[keep], year = data$year[keep]), FUN = sum)
+  bottom <- aggregate(x = list(bottom = data$WGTP[keep]),
+                      by = list(puma_id = data$puma_id[keep], year = data$year[keep]), FUN = sum)
+  out <- top
+  out$value <- top$top / bottom$bottom
+  out$wsum  <- bottom$bottom
+  out$key   <- paste(out$puma_id, out$year, sep = "_")
+  return(out)
+}
+
+ele$log_bill <- log(ele$bill21)
+pm <- wmean_by(data = ele, col = "log_bill")
+colnames(pm)[colnames(pm) == "value"] <- "log_bill"
+pm$top <- NULL
+
+# controls (things that move total electricity use)
+ctrl <- c("NP", "RMSP", "BDSP", "elec_heat", "single", "owner", "head_age",
+          "new_home", "head_wfh", "head_commute")
+for (v in c("bill21", ctrl)) {
+  one <- wmean_by(data = ele, col = v)
+  pm[[v]] <- one$value[match(pm$key, one$key)]
+}
+
+# placebo outcome (log other-fuel cost among households that pay it)
+fu <- hh[!is.na(hh$fuel21), ]
+fu$log_fuel <- log(fu$fuel21)
+one <- wmean_by(data = fu, col = "log_fuel")
+pm$log_fuel <- one$value[match(pm$key, one$key)]
+pm$fuel_w   <- one$wsum[match(pm$key, one$key)]
+
+```
+
+```{r}
+#| label: tbl-summary
+#| fold.output: false
+#| tbl-cap: "Summary statistics, households that pay their own electricity bill, 2012 to 2021, weighted by WGTP"
+
+# weighted mean, median and standard deviation + the plain min, max and count
+wsumm <- function(x, w) {
+  ok <- !is.na(x)
+  m <- sum(x[ok] * w[ok]) / sum(w[ok])
+  s <- sqrt(sum(w[ok] * (x[ok] - m)^2) / sum(w[ok]))
+  # weighted median: sort, then find where the running weight passes half
+  o  <- order(x[ok])
+  xs <- x[ok][o]
+  ws <- w[ok][o]
+  med <- xs[which(cumsum(ws) >= sum(ws) / 2)[1]]
+  return(c(mean = m, median = med, sd = s, min = min(x[ok]), max = max(x[ok]), n = sum(ok)))
+}
+
+sum_vars <- c("bill21", "elec_heat", "pays_fuel", "fuel21", "NP", "RMSP", "BDSP",
+              "single", "new_home", "owner", "value21", "head_age", "head_wfh", "head_commute")
+sum_names <- c("Monthly electricity bill, 2021 dollars", "Heats with electricity, share",
+               "Pays for other fuel, share", "Yearly other-fuel cost among payers, 2021 dollars",
+               "People in household", "Rooms", "Bedrooms", "Single-family house, share",
+               "Built in 2000 or later, share", "Owner, share",
+               "Home value among owners, 2021 dollars", "Age of household head",
+               "Head works from home, share", "Head's commute among commuters, minutes")
+
+sum_tab <- t(sapply(sum_vars, function(v) wsumm(x = ele[[v]], w = ele$WGTP)))
+sum_tab <- data.frame(Variable = sum_names,
+                      Mean = round(sum_tab[, "mean"], 2), Median = round(sum_tab[, "median"], 2),
+                      SD = round(sum_tab[, "sd"], 2),
+                      Min = round(sum_tab[, "min"], 0), Max = round(sum_tab[, "max"], 0),
+                      N = format(sum_tab[, "n"], big.mark = ","))
+datasummary_df(as_text(sum_tab))
+```
+
+@tbl-summary reports summary statistics for the main variables. The average household pays about \$169 a month for electricity in 2021 dollars. About 38% of homes heat with electricity, and these homes use much more power in winter. The monthly bill is the outcome. Other-fuel cost, the annual cost of oil, propane, wood and coal, serves as a placebo outcome, because a data center should not affect it.
+
+The minimum and maximum values are plausible. Monthly bills range from \$4 to \$930. The median bill is \$144, below the mean of \$169, because a small number of households pay very large bills. Households have between 1 and 20 people, and household heads are between 15 and 96 years old. Commutes range from 1 to 157 minutes, with a median of 20. The largest values, such as a \$930 bill or a home worth \$6.6 million, are close to the top codes the Census Bureau applies to protect privacy, so the upper end of each variable is slightly compressed.
+
+The control variables describe the size of the home and household: the number of people, rooms and bedrooms, whether the home is a single-family house, whether the household owns it, and the age of the household head. The ACS does not record square footage, so rooms and bedrooms serve as proxies. I also included whether the home was built in 2000 or later, because newer homes use less power, and the head's commute time and whether the head works from home, because people at home use more power.
+
+I did not control for home value or income. A data center can raise local home values and incomes, so these variables could themselves be affected by the treatment, and controlling for them would absorb part of the effect. Home value appears in the table only to describe the sample.
+
+```{r}
+#| label: fig-bills
+#| fig-cap: "How monthly electricity bills are spread across households, 2021 dollars. (Bills above 600 dollars are not shown.)"
+#| fig-height: 4
+
+par(mar = c(4.5, 6.5, 1, 1))
+hist(ele$bill21[ele$bill21 <= 600], breaks = 60, col = "royalblue2", border = "white", las = 1,
+     main = "", xlab = "Monthly electricity bill, 2021 dollars", ylab = "")
+title(ylab = "Number of households", line = 5)
+abline(v = wsumm(ele$bill21, ele$WGTP)["mean"], col = "tomato", lwd = 2)
+legend("topright", legend = "weighted average", col = "tomato", lwd = 2, bty = "n")
+```
+
+@fig-bills shows that most bills fall between \$50 and \$300 a month, with a long right tail. For this reason, the outcome is the log of the bill: effects can be read as percent changes, and a few very large bills have less influence.
+
+```{r}
+#| label: fig-openings
+#| fig-cap: "Data center sites by opening year. Red bars fall inside the data years, 2012 to 2021."
+#| fig-height: 4
+
+open_count <- table(factor(dc$open_yr, levels = min(dc$open_yr):max(dc$open_yr)))
+bar_colorz <- ifelse(as.numeric(names(open_count)) %in% 2012:2021, "tomato", "gray70")
+mids <- barplot(height = open_count, col = bar_colorz, border = NA, las = 2,
+                ylim = c(0, max(open_count) * 1.15), ylab = "Number of sites")
+text(x = mids, y = as.numeric(open_count), labels = as.numeric(open_count), pos = 3, cex = 0.6)
+```
+
+@fig-openings shows that data centers arrived in waves, with peaks around 2014 and 2019. Because openings are spread over many years, treatment is staggered.
+
+```{r}
+#| label: fig-state
+#| fig-cap: "Average monthly electricity bill by state, 2021 dollars"
+#| fig-height: 4.5
+
+st_key <- data.frame(ST = c("51", "24", "10", "11", "42", "34", "54", "37"),
+                     abbr = c("VA", "MD", "DE", "DC", "PA", "NJ", "WV", "NC"))
+ele$abbr <- st_key$abbr[match(ele$ST, st_key$ST)]
+st_bill <- aggregate(x = list(top = ele$bill21 * ele$WGTP, bottom = ele$WGTP),
+                     by = list(abbr = ele$abbr, year = ele$year), FUN = sum)
+st_bill$bill <- st_bill$top / st_bill$bottom
+plot(x = range(st_bill$year), y = c(min(st_bill$bill), max(st_bill$bill) + 15), type = "n", las = 1,
+     xaxt = "n", xlab = "Survey year, no 2020 file", ylab = "Mean monthly bill, 2021 dollars")
+axis(side = 1, at = sort(unique(st_bill$year)))
+state_colorz <- c("tomato", "goldenrod2", "royalblue2", "springgreen4",
+                  "slategray", "slateblue", "orangered3", "hotpink3")
+for (i in 1:8) {
+  one <- st_bill[st_bill$abbr == st_key$abbr[i], ]
+  one <- one[order(one$year), ]
+  lines(x = one$year, y = one$bill, col = state_colorz[i], lwd = 2)
+  points(x = one$year, y = one$bill, col = state_colorz[i], pch = 16)
+}
+legend("top", legend = st_key$abbr, col = state_colorz, lwd = 2, pch = 16, bty = "n", ncol = 8, cex = 0.85)
+```
+
+@fig-state shows that bills differ considerably across states but move together over time. Real bills rose until about 2015 and declined afterward. The year fixed effects remove this common movement.
+
+```{r}
+#| label: tbl-balance
+#| fold.output: false
+#| tbl-cap: "Treated and control PUMAs in 2012, before any treatment, 5-mile buffer"
+
+b12 <- ele[ele$year == 2012, ]
+b12$group <- group_of(ty = buf$treat_b5[match(b12$puma_id, buf$puma_id)])
+bal_vars <- c("bill21", "elec_heat", "single", "owner", "NP", "RMSP", "value21")
+bal <- data.frame(Variable = sum_names[match(bal_vars, sum_vars)])
+for (g in groupz[1:2]) {
+  one <- b12[b12$group == g, ]
+  bal[[g]] <- round(sapply(bal_vars, function(v) wsumm(x = one[[v]], w = one$WGTP)["mean"]), 2)
+}
+datasummary_df(as_text(bal))
+```
+
+```{r}
+#| label: fig-raw
+#| fig-cap: "Raw average bills in 2021 dollars, 5-mile buffer: treated PUMAs and PUMAs whose first data center opens after 2021"
+#| fig-height: 4.5
+
+pm$group_b5 <- group_of(ty = buf$treat_b5[match(pm$puma_id, buf$puma_id)])
+raw <- aggregate(x = list(top = pm$bill21 * pm$wsum, bottom = pm$wsum),
+                 by = list(group = pm$group_b5, year = pm$year), FUN = sum)
+raw$bill <- raw$top / raw$bottom
+two <- c("treated 2013-2020", "after 2021")
+raw <- raw[raw$group %in% two, ]
+line_colorz <- c("tomato", "royalblue2")
+
+plot(x = range(raw$year), y = c(min(raw$bill), max(raw$bill) + 10), type = "n", las = 1,
+     xaxt = "n", xlab = "Survey year, no 2020 file", ylab = "Mean monthly bill, 2021 dollars")
+axis(side = 1, at = sort(unique(raw$year)))
+for (i in 1:2) {
+  one <- raw[raw$group == two[i], ]
+  one <- one[order(one$year), ]
+  lines(x = one$year, y = one$bill, col = line_colorz[i], lwd = 2)
+  points(x = one$year, y = one$bill, col = line_colorz[i], pch = 16)
+}
+legend("topright", legend = c("treated, data center opens 2013 to 2020",
+                              "control, data center opens after 2021"),
+       col = line_colorz, lwd = 2, pch = 16, bty = "n")
+```
+
+@tbl-balance compares the two groups in 2012, before any treatment. The groups differ in levels, but the PUMA fixed effects absorb level differences, so the key question is whether the groups move together over time. @fig-raw shows that they follow very similar paths. Control PUMAs pay about \$15 to \$20 more per month in every year, but this gap is stable over time, and a constant gap is exactly what the PUMA fixed effects remove. Because the treated line combines PUMAs that open in different years, the next section aligns them by year of opening.
+
+## Empirical Strategy
+
+### Causal diagram
+
+```{r}
+#| label: fig-dag
+#| fig-cap: "Causal diagram."
+#| fig-height: 5.5
+
+# boxes are the main path
+nodes <- data.frame(id  = c("D", "M", "Y", "P", "T", "H", "U", "F"),
+                    lab = c("Data center opens", "Grid costs", "Electricity bill\n(outcome)",
+                            "Place traits", "Year shocks", "Household traits",
+                            "Local growth\n(unobserved)", "Other fuel cost\n(placebo)"),
+                    x   = c(1.4, 3.9, 6.4, 3.6, 6.4, 8.6, 1.5, 5.4),
+                    y   = c(3.0, 3.0, 3.0, 4.6, 5.0, 4.6, 1.2, 1.2),
+                    box = c(TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE),
+                    col = c("black", "black", "black", "black", "black", "black", "orangered3", "orangered3"))
+
+par(mar = c(0.2, 0.2, 0.2, 0.2), family = "serif")
+plot(x = c(0, 9.8), y = c(0.4, 5.5), type = "n", axes = FALSE, xlab = "", ylab = "")
+cx <- 1.15
+nodes$hw <- strwidth(nodes$lab, cex = cx) / 2 + 0.2
+nodes$hh <- strheight(nodes$lab, cex = cx) / 2 + 0.18
+
+#arrows
+link <- function(a, b, lty = 1, lwd = 1.5, col = "black") {
+  p <- nodes[nodes$id == a, ]
+  q <- nodes[nodes$id == b, ]
+  dx <- q$x - p$x
+  dy <- q$y - p$y
+  s0 <- min(ifelse(dx == 0, Inf, p$hw / abs(dx)), ifelse(dy == 0, Inf, p$hh / abs(dy)))
+  s1 <- min(ifelse(dx == 0, Inf, q$hw / abs(dx)), ifelse(dy == 0, Inf, q$hh / abs(dy)))
+  x0 <- p$x + dx * s0 * 1.05
+  y0 <- p$y + dy * s0 * 1.05
+  x1 <- q$x - dx * s1 * 1.08
+  y1 <- q$y - dy * s1 * 1.08
+  len <- sqrt((x1 - x0)^2 + (y1 - y0)^2)
+  ux <- (x1 - x0) / len
+  uy <- (y1 - y0) / len
+  size <- 0.2
+  segments(x0 = x0, y0 = y0, x1 = x1 - size * ux, y1 = y1 - size * uy, lty = lty, lwd = lwd, col = col)
+  polygon(x = c(x1, x1 - size * ux + 0.4 * size * uy, x1 - size * ux - 0.4 * size * uy),
+          y = c(y1, y1 - size * uy - 0.4 * size * ux, y1 - size * uy + 0.4 * size * ux),
+          col = col, border = col)
+  return(invisible(NULL))
+}
+
+# main path, thick
+link(a = "D", b = "M", lwd = 4)
+link(a = "M", b = "Y", lwd = 4)
+# things I control for
+link(a = "P", b = "D")
+link(a = "P", b = "Y")
+link(a = "T", b = "Y")
+link(a = "H", b = "Y")
+# the threat, red and dashed
+link(a = "U", b = "D", lty = 2, col = "orangered3")
+link(a = "U", b = "Y", lty = 2, col = "orangered3")
+link(a = "U", b = "F", lty = 2, col = "orangered3")
+
+for (i in 1:nrow(nodes)) {
+  if (nodes$box[i]) {
+    rect(xleft = nodes$x[i] - nodes$hw[i], ybottom = nodes$y[i] - nodes$hh[i],
+         xright = nodes$x[i] + nodes$hw[i], ytop = nodes$y[i] + nodes$hh[i], lwd = 3)
+  }
+}
+text(x = nodes$x, y = nodes$y, labels = nodes$lab, cex = cx, col = nodes$col)
+```
+
+@fig-dag summarizes the assumed causal relationships. A data center opening changes grid costs, which in turn change the electricity bill. Place characteristics, such as climate or the local utility, affect both where data centers open and how much households pay; PUMA fixed effects remove them. Year shocks, such as fuel prices, affect all areas at once; year fixed effects remove them. Household characteristics affect how much power a home uses, so I include them as controls. The main threat is unobserved local growth: a growing area may attract a data center and also experience changing bills. I assess this threat with the pre-opening years and the placebo test.
+
+### Model
+
+Because data centers open in different years in different places, I use a **staggered difference-in-differences** design. Each PUMA is compared with itself before and after its first nearby data center opens, and that change is compared with the change in control PUMAs over the same years. The data form a panel of PUMA-year averages, weighted by the number of households.
+
+The basic specification estimates a single average effect:
+
+$$
+\ln(\text{Bill}_{pt}) = \beta \, \text{PostDC}_{pt} + X_{pt}'\gamma + \alpha_p + \lambda_t + \varepsilon_{pt}
+$$
+
+| Term | Meaning |
+|:---|:---|
+| $\ln(\text{Bill}_{pt})$ | Log of the average monthly bill in PUMA $p$ and year $t$ |
+| $\text{PostDC}_{pt}$ | 1 in the year the first data center opens in the buffer and every year after, 0 otherwise |
+| $\beta$ | **The main result:** the percent change in bills after a data center opens |
+| $X_{pt}$ | Household controls: people, rooms, bedrooms, electric heat, single-family, owner, head's age, built in 2000 or later, commute time, work from home |
+| $\alpha_p$ | PUMA fixed effect: removes everything about a place that does not change over time |
+| $\lambda_t$ | Year fixed effect: removes everything that hits all PUMAs in the same year |
+
+This two-way fixed effects model can be biased when treatment is staggered, because it can use already treated PUMAs as controls for PUMAs treated later (Goodman-Bacon 2021). My main estimate therefore comes from the event-study specification, estimated with the Sun and Abraham (2021) method:
+
+$$
+\ln(\text{Bill}_{pt}) = \sum_{c} \sum_{k \neq -1} \beta_{c,k}\, \mathbf{1}[\text{cohort}_p = c]\, \mathbf{1}[t - c = k] + X_{pt}'\gamma + \alpha_p + \lambda_t + \varepsilon_{pt}
+$$
+
+Here $c$ is the year a PUMA's first data center opens and $k$ is the number of years since opening. Each $\beta_{c,k}$ compares one opening-year group with the control PUMAs only, so an already treated PUMA is never used as a control. The year before opening, $k = -1$, is the reference year. The post-opening $\beta_{c,k}$ are then averaged into a single estimate, with each group weighted by its size. Standard errors are clustered by PUMA.
+
+### Assumptions
+
+1. **Parallel trends.** Without a data center, bills in treated and control PUMAs would have moved together. This cannot be tested directly, but the years before opening provide a check: if the groups moved together before opening, it is more plausible that they would have continued to do so. The assumption is reasonable here because the control PUMAs also attract data centers, but it could fail if treated areas were growing faster.
+2. **No anticipation.** Bills do not change before the data center opens. This is plausible for households, because utilities adjust rates slowly and only after new demand arrives.
+3. **No spillovers.** Control PUMAs are not affected by data centers in treated PUMAs. This is the weakest assumption, because a utility charges the same rate across its entire service area. If a data center changes rates for a whole utility, control PUMAs in the same utility are also affected, and my estimate moves toward zero.
+4. **Correct timing.** OpenStreetMap shows when a site was first added to the map, which can be later than the real opening. Errors in timing would also bias the estimate toward zero.
+5. **Good controls.** The controls must not themselves be affected by the data center, which is why home value and income are excluded.
+
+### Why this method
+
+Many PUMAs are treated in different years, while others remain untreated during the sample period. This is the setting for which staggered difference-in-differences is designed. Synthetic control works best with one or a few treated units, whereas this study has dozens. No cutoff determines where data centers open, so regression discontinuity does not apply, and no strong instrument is available.
+
+The main strength of the method is that it removes all time-invariant differences between places and all common shocks across years. Its main weaknesses are its reliance on parallel trends, which can only be checked before opening, and the small control group, which limits precision.
+
+## Results
+
+```{r}
+#| label: estimate
+
+prep <- function(ty_col, control = "B") {
+  d <- pm
+  d$ty <- buf[[ty_col]][match(d$puma_id, buf$puma_id)]
+  # drop already treated
+  d <- d[is.na(d$ty) | d$ty >= 2012, ]   
+  # drop edge cohorts
+  d <- d[is.na(d$ty) | !(d$ty %in% c(2012, 2021)), ]  
+  # control A: only "after 2021"
+  if (control == "A") {
+    d <- d[!is.na(d$ty), ]                                
+  }
+  d$cohort <- ifelse(is.na(d$ty) | d$ty > 2021, 10000, d$ty)
+  d$post <- ifelse(d$cohort < 10000 & d$year >= d$cohort, 1, 0)
+  d$cluster <- buf$cluster[match(d$puma_id, buf$puma_id)]
+  return(d)
+}
+
+ctrl_old <- "NP + RMSP + BDSP + elec_heat + single + owner + head_age"
+ctrl_fml <- paste(ctrl_old, "+ new_home + head_wfh + head_commute")
+fml_es   <- as.formula(paste("log_bill ~ sunab(cohort, year) +", ctrl_fml, "| puma_id + year"))
+fml_old  <- as.formula(paste("log_bill ~ sunab(cohort, year) +", ctrl_old, "| puma_id + year"))
+fml_twfe <- as.formula(paste("log_bill ~ post +", ctrl_fml, "| puma_id + year"))
+fml_fuel <- as.formula("log_fuel ~ sunab(cohort, year) | puma_id + year")
+
+run_es <- function(d, fml, wcol, cl = "puma_id") {
+  d$w <- d[[wcol]]
+  d$cl <- d[[cl]]
+  d <- d[!is.na(d$w), ]
+  m <- feols(fml, data = d, weights = ~w, cluster = ~cl)
+  attr(m, "jp_data") <- d   
+  return(m)
+}
+
+# after opening
+att_of <- function(m) {
+  ct <- coeftable(summary(m, agg = "ATT"))
+  return(c(est = ct["ATT", 1], se = ct["ATT", 2], p = ct["ATT", 4]))
+}
+
+#pre trend test
+pre_p_calc <- function(m, lead_min = -99) {
+  sf <- summary(m, agg = FALSE)
+  b  <- coef(sf)
+  V  <- vcov(sf)
+  is_piece <- grepl("cohort::", names(b))
+  nm  <- names(b)[is_piece]
+  k   <- as.numeric(sub(".*year::(-?[0-9]+).*", "\\1", nm))
+  coh <- as.numeric(sub(".*cohort::([0-9]+).*", "\\1", nm))
+  d <- attr(m, "jp_data")
+  d_k <- d$year - d$cohort
+  n_cell <- sapply(1:length(nm), function(i) sum(d$cohort == coh[i] & d_k == k[i]))
+  leadz <- sort(unique(k[k >= lead_min & k <= -2]))
+  A <- matrix(data = 0, nrow = length(leadz), ncol = length(b), dimnames = list(leadz, names(b)))
+  for (r in 1:length(leadz)) {
+    in_k <- k == leadz[r]
+    A[r, nm[in_k]] <- n_cell[in_k] / sum(n_cell[in_k])
+  }
+  ab   <- A %*% b
+  stat <- as.numeric(t(ab) %*% solve(A %*% V %*% t(A)) %*% ab)
+  return(1 - pchisq(stat, df = length(leadz)))
+}
+
+# same test, but returns NA instead
+pre_p <- function(m, lead_min = -99) {
+  out <- tryCatch(pre_p_calc(m = m, lead_min = lead_min),
+                  error = function(e) { message("pre-trend test failed: ", conditionMessage(e)); NA })
+  return(out)
+}
+
+# one estimate per year since opening (for plotting)
+es_df <- function(m) {
+  b <- coef(m)
+  s <- se(m)
+  keep <- grepl("::-?[0-9]+$", names(b))
+  out <- data.frame(e = as.numeric(sub(".*::", "", names(b)[keep])),
+                    est = b[keep], se = s[keep])
+  out <- rbind(out, data.frame(e = -1, est = 0, se = 0))
+  out <- out[order(out$e), ]
+  return(out)
+}
+
+# every version with control A (only "after 2021" pumas as controls)
+n_ctrl <- function(d) {
+  return(length(unique(d$puma_id[d$cohort == 10000])))
+}
+fits <- list()
+for (i in 1:length(versionz)) {
+  d <- prep(ty_col = versionz[i], control = "A")
+  if (n_ctrl(d) < 5) {
+    next
+  }
+  cl <- ifelse(versionz[i] == "treat_msa", "cluster", "puma_id")
+  fits[[versionz[i]]] <- list(es = run_es(d = d, fml = fml_es, wcol = "wsum", cl = cl),
+                              twfe = run_es(d = d, fml = fml_twfe, wcol = "wsum", cl = cl),
+                              fuel = run_es(d = d, fml = fml_fuel, wcol = "fuel_w", cl = cl),
+                              d = d, version = version_namez[i])
+}
+old_b5 <- run_es(d = prep(ty_col = "treat_b5", control = "A"), fml = fml_old, wcol = "wsum")
+
+# event study with points, lines and 95% intervals
+draw_es <- function(x, shift, col, pch) {
+  has_ci <- x$se > 0  
+  arrows(x0 = x$e[has_ci] + shift, y0 = 100 * (x$est[has_ci] - 1.96 * x$se[has_ci]),
+         y1 = 100 * (x$est[has_ci] + 1.96 * x$se[has_ci]),
+         angle = 90, code = 3, length = 0.03, col = col)
+  lines(x = x$e + shift, y = 100 * x$est, col = col, lwd = 2)
+  points(x = x$e + shift, y = 100 * x$est, pch = pch, col = col)
+  return(invisible(NULL))
+}
+show_e <- -5:6
+```
+
+```{r}
+#| label: tbl-results
+#| fold.output: false
+#| tbl-cap: "Effect of a nearby data center on the log of the monthly electricity bill"
+
+bd <- fits[["treat_border"]]
+b5 <- fits[["treat_b5"]]
+modz <- list("PUMA border, TWFE"           = bd$twfe,
+             "PUMA border, Sun-Abraham"    = summary(bd$es, agg = "ATT"),
+             "5-mile, TWFE"                = b5$twfe,
+             "5-mile, Sun-Abraham"         = summary(b5$es, agg = "ATT"),
+             "5-mile, Sun-Abraham, fewer controls" = summary(old_b5, agg = "ATT"))
+
+# count treated pumas in the data behind a model
+n_treat <- function(d) {
+  return(length(unique(d$puma_id[d$cohort < 10000])))
+}
+
+# what is in each model
+extra <- data.frame(term = c("Treated PUMAs", "Control PUMAs", "Pre-trend p-value",
+                             "PUMA and year fixed effects", "Household controls"),
+                    m1 = c(n_treat(bd$d), n_ctrl(bd$d), "", "Yes", "Yes"),
+                    m2 = c(n_treat(bd$d), n_ctrl(bd$d), round(pre_p(bd$es), 2), "Yes", "Yes"),
+                    m3 = c(n_treat(b5$d), n_ctrl(b5$d), "", "Yes", "Yes"),
+                    m4 = c(n_treat(b5$d), n_ctrl(b5$d), round(pre_p(b5$es), 2), "Yes", "Yes"),
+                    m5 = c(n_treat(b5$d), n_ctrl(b5$d), round(pre_p(old_b5), 2), "Yes", "Fewer"))
+
+modelsummary(modz,
+             coef_map = c(post = "Data center opened nearby", ATT = "Data center opened nearby"),
+             fmt = 3, stars = TRUE, gof_map = "nobs", add_rows = extra,
+             notes = c("Outcome: log of the average monthly bill in a PUMA and year. A coefficient times 100 is about the percent change.", "Standard errors clustered by PUMA in parentheses. Weighted by ACS household weights.", "Control group: PUMAs whose first data center opens after 2021. Fewer controls: without home age, commute and work from home."))
+```
+
+```{r}
+#| label: fig-es
+#| fig-cap: "Event study. Each point is the percent change in bills compared with the year before opening, with a 95% confidence interval."
+#| fig-height: 4
+
+par(mfrow = c(1, length(fits)), mar = c(4.2, 4.5, 3, 1))
+for (k in names(fits)) {
+  xa <- es_df(fits[[k]]$es)
+  xa <- xa[xa$e %in% show_e, ]
+  plot(x = c(-5.3, 6.3), y = c(-10, 10), type = "n", las = 1, main = fits[[k]]$version,
+       xlab = "Years since the first data center opened", ylab = "Change in monthly bill, %")
+  abline(h = 0, col = "black", lty = 3)
+  abline(v = -0.5, col = "black", lty = 2)
+  draw_es(x = xa, shift = 0, col = "royalblue2", pch = 16)
+}
+```
+
+@tbl-results shows the main results. Each column is a separate regression. The outcome is the log of the monthly bill, so a coefficient multiplied by 100 is approximately the percent change. In column 4, my main estimate, the coefficient is 0.007: with the 5-mile buffer, bills **rise by about 0.7%** after a data center opens. With an average bill of about \$169, this is about \$1.20 a month. The standard error is 0.008 and the p-value is 0.36, so the effect is not statistically significant. In column 2, with the narrower PUMA border, the coefficient is −0.020: bills **fall by about 2%**, or about \$3.40 a month, with a p-value of 0.13, which is also not significant.
+
+These results do not support my hypothesis that bills fall. Both estimates are small, they have opposite signs, and neither is significant. The 95% confidence interval for the 5-mile buffer runs from about −0.9% to +2.3%, and for the PUMA border from about −4.5% to +0.5%. So I can rule out increases in bills larger than about 2.3%, or about \$4 a month, but I cannot rule out small effects in either direction. The most reasonable interpretation is that there is **no evidence** that a nearby data center changed household bills during this period, and any effect is likely small.
+
+These magnitudes can be compared with earlier studies. Meeks et al. (2026) find that data centers raise residential prices by 2.1%, which they translate into about \$3.20 more per month for the average household, and about \$7 per month for customers of investor-owned utilities. My 5-mile confidence interval reaches up to about +2.3%, or about \$4 a month. So my results **rule out** a local effect as large as their estimate for investor-owned utilities, but they **cannot rule out** their average effect of about \$3 a month. My point estimate of +0.7% lies between the small fall found by Watten, Bistline, and Blanford (2026) and the rise found by Meeks et al. (2026). In short, my data can rule out large effects on nearby households, but not the small effects that the national studies find.
+
+@fig-es shows the event study. Before opening, the points are close to zero, and the pre-trend test cannot reject that they are all zero, with p-values of 0.66 for the 5-mile buffer and 0.88 for the PUMA border. This supports the parallel trends assumption. After opening, the estimates remain close to zero, with no clear trend over time. Estimates far from opening, such as 5 or 6 years after, come only from the earliest-treated PUMAs, so they rely on few observations and have wide confidence intervals.
+
+Two-way fixed effects, in columns 1 and 3, gives −1.7% for the PUMA border and −0.8% for the 5-mile buffer. For the 5-mile buffer, two-way fixed effects shows a small decline where Sun and Abraham shows a small increase. This difference reflects the bias that arises from using already treated PUMAs as controls under staggered timing, and it is the reason Sun and Abraham is my main estimator. Column 5 drops the newer controls, home age, commute and work from home. The estimate remains 0.7%, with a p-value of 0.39, so these controls do not affect the result.
+
+### Placebo: other fuel costs
+
+```{r}
+#| label: tbl-placebo
+#| fold.output: false
+#| tbl-cap: "Placebo: average change in yearly other-fuel cost after a data center opens"
+
+plac_row <- function(f) {
+  a <- att_of(f$fuel)
+  out <- data.frame(Version = f$version,
+                    Estimate = round(a["est"], 4), SE = round(a["se"], 4), `p-value` = round(a["p"], 3),
+                    `Effect, %` = round(100 * (exp(a["est"]) - 1), 1), check.names = FALSE)
+  return(out)
+}
+plac_tab <- do.call(rbind, lapply(fits, plac_row))
+rownames(plac_tab) <- NULL
+datasummary_df(as_text(plac_tab))
+```
+
+```{r}
+#| label: fig-placebo
+#| fig-cap: "Placebo estimates with 95% confidence intervals. Points near zero are good."
+#| fig-height: 3
+
+pl <- plac_tab
+pl$lo <- 100 * (pl$Estimate - 1.96 * pl$SE)
+pl$hi <- 100 * (pl$Estimate + 1.96 * pl$SE)
+yy <- nrow(pl):1
+par(mar = c(4.5, 9, 1, 1))
+plot(x = range(c(pl$lo, pl$hi, 0)), y = c(0.5, nrow(pl) + 0.5), type = "n", yaxt = "n", las = 1,
+     xlab = "Change in other-fuel cost after opening, %", ylab = "")
+abline(v = 0, lty = 3)
+arrows(x0 = pl$lo, y0 = yy, x1 = pl$hi, y1 = yy, angle = 90, code = 3, length = 0.03, col = "slategray", lwd = 2)
+points(x = 100 * pl$Estimate, y = yy, pch = 16, cex = 1.3, col = "slategray")
+axis(side = 2, at = yy, labels = pl$Version, las = 1, tick = FALSE)
+```
+
+A data center should not affect the price of heating oil or propane. A clear effect in the placebo test in @tbl-placebo would therefore suggest that treated areas were changing in other ways, for example growing suburbs where fewer homes use oil. Other-fuel costs fall by about 5% in both versions. Neither change is significant at the 5% level, with p-values of 0.32 for the PUMA border and 0.07 for the 5-mile buffer, but the 5-mile result is close. Few households pay for other fuel, so these estimates are noisy. Nevertheless, the decline is a warning sign: treated areas may have been changing in unobserved ways, for example new homes that use electric heat instead of oil. If so, the bill estimates could also pick up part of this change. I test this directly in the next section.
+
+### More checks
+
+```{r}
+#| label: tbl-checks
+#| fold.output: false
+#| tbl-cap: "Sun and Abraham average effect after opening, same control group, PUMA and year fixed effects and ACS weights."
+
+# bills of electric-heat & each collapsed to puma-year means
+for (h in c(1, 0)) {
+  name <- ifelse(h == 1, "heat", "noheat")
+  one <- wmean_by(data = ele[which(ele$elec_heat == h), ], col = "log_bill")
+  pm[[paste("log_bill", name, sep = "_")]] <- one$value[match(pm$key, one$key)]
+  pm[[paste("w", name, sep = "_")]] <- one$wsum[match(pm$key, one$key)]
+}
+
+# the same controls but without electric heat
+ctrl_noheat <- "NP + RMSP + BDSP + single + owner + head_age + new_home + head_wfh + head_commute"
+fml_share  <- as.formula("elec_heat ~ sunab(cohort, year) | puma_id + year")
+fml_heat   <- as.formula(paste("log_bill_heat ~ sunab(cohort, year) +", ctrl_noheat, "| puma_id + year"))
+fml_noheat <- as.formula(paste("log_bill_noheat ~ sunab(cohort, year) +", ctrl_noheat, "| puma_id + year"))
+
+check_row <- function(check, version, m, pct) {
+  a <- att_of(m)
+  est <- ifelse(pct, 100 * (exp(a["est"]) - 1), 100 * a["est"])
+  out <- data.frame(Check = check, Version = version,
+                    Change = round(est, 1), Unit = ifelse(pct, "%", "percentage points"),
+                    SE = round(100 * a["se"], 2), `p-value` = round(a["p"], 3),
+                    check.names = FALSE)
+  return(out)
+}
+
+check_tab <- NULL
+for (v in c("treat_border", "treat_b5")) {
+  d <- prep(ty_col = v, control = "A")
+  vname <- version_namez[match(v, versionz)]
+  # 1. did homes switch to electric heat after opening?
+  m_share <- run_es(d = d, fml = fml_share, wcol = "wsum")
+  # 2. bills of homes that heat with electricity, and of all other homes
+  m_heat   <- run_es(d = d, fml = fml_heat, wcol = "w_heat")
+  m_noheat <- run_es(d = d, fml = fml_noheat, wcol = "w_noheat")
+  # 3. the main model without 2021, the covid year. pumas whose data center
+  #    opened in 2020 have no year after opening without 2021, so they drop too
+  d_no21 <- d[d$year != 2021 & d$cohort != 2020, ]
+  m_no21 <- run_es(d = d_no21, fml = fml_es, wcol = "wsum")
+  check_tab <- rbind(check_tab,
+                     check_row(check = "Share of homes with electric heat", version = vname, m = m_share, pct = FALSE),
+                     check_row(check = "Bill, homes with electric heat", version = vname, m = m_heat, pct = TRUE),
+                     check_row(check = "Bill, homes without electric heat", version = vname, m = m_noheat, pct = TRUE),
+                     check_row(check = "Bill, main model without 2021", version = vname, m = m_no21, pct = TRUE))
+}
+check_tab <- check_tab[order(check_tab$Check), ]
+rownames(check_tab) <- NULL
+datasummary_df(as_text(check_tab))
+```
+
+@tbl-checks reports three additional checks.
+
+**Did homes switch to electric heat?** The placebo showed that other-fuel costs fall after a data center opens. One explanation is that treated areas move from oil and propane to electric heat, for example because new homes are built. If so, the share of homes with electric heat should rise after opening. It does: the share rises by about 1.4 percentage points with the PUMA border and 1.2 percentage points with the 5-mile buffer, and both changes are statistically significant, with p-values of 0.04 and 0.03. Relative to an average share of 38%, this is a small but meaningful shift. It explains the fall in other-fuel costs in the placebo: fewer homes in treated areas burn oil or propane. It also matters for the main result, because a home that switches to electric heat buys more electricity. My main model controls for electric heat, so this shift is held fixed there, but it shows that treated areas were changing in ways beyond the data center itself.
+
+**Price or usage?** If a data center changes the price of electricity, homes that heat with electricity should feel it more, because they buy much more power, especially in winter. So I estimate the main model separately for homes with and without electric heat. Electric-heat homes do not react more. Their bills fall by about 1.3% with the PUMA border and 1.0% with the 5-mile buffer, and neither change is significant. Homes without electric heat show a fall of 2.2% with the PUMA border and a rise of 1.7% with the 5-mile buffer, also not significant at the 5% level. If data centers had raised the price of electricity, electric-heat homes should show the largest increase, and they do not. This provides further evidence against a large price effect.
+
+**Without 2021.** In 2021, many people still worked from home because of COVID, and energy prices were volatile. It is also the only year after the missing 2020. I drop it and estimate the main model again. The results keep the same signs: bills fall by 1.7% with the PUMA border and rise by 1.7% with the 5-mile buffer, with p-values of 0.19 and 0.07. The 5-mile estimate becomes slightly larger and close to significance at the 10% level, so 2021 moves it toward zero, but the overall conclusion is unchanged: neither estimate is significant at the 5% level, and the two versions still point in opposite directions.
+
+### Weaknesses and other explanations
+
+- **Small control group.** Only 14 PUMAs with the 5-mile buffer and 6 with the PUMA border are controls, so the estimates are not precise.
+- **The biggest markets drop out.** Northern Virginia and other large markets already had data centers before 2012, so they are not in the treatment group. The effect could be different there.
+- **Price or usage.** A bill is price times usage, and the ACS cannot separate the two. The electric-heat test helps: homes that buy the most power do not react more, which argues against a large price change. But a small price change hidden by changes in usage is still possible.
+- **Treated areas were changing.** The share of homes with electric heat rises after opening, so treated areas were growing or building new homes at the same time. My controls hold this fixed, but other changes I cannot see may come with it.
+- **Effects across a whole utility.** If a data center changes rates for a whole utility area, both treated and control PUMAs are affected, and a local comparison cannot see it.
+- **Timing and size.** Opening years come from OpenStreetMap and may be late, and my data has no information on the size of each data center in megawatts. A small site and a very large one count the same.
+
+## Conclusion
+
+Data centers are expanding rapidly, and many people fear that they raise electricity bills. This paper examined whether household electricity bills change after a data center opens nearby. I used ACS household data for 367 PUMAs in eight Mid-Atlantic states from 2012 to 2021 and a staggered difference-in-differences design, with areas whose first data center opens after 2021 as the control group.
+
+I find no evidence of an effect. Bills rise by about 0.7% with a 5-mile buffer and fall by about 2% with the PUMA border, and neither change is statistically significant. The years before opening show no difference in trends. My confidence intervals rule out increases larger than about \$4 a month, so they rule out large local effects, but not the small effects of about \$3 a month found in national studies. Homes that heat with electricity, which buy the most power, do not react more, and the results hold without the COVID year 2021. One caution is that treated areas also moved toward electric heat after a data center opened, so they were changing in other ways too.
+
+For households, these findings suggest that a nearby data center did not bring a large change in monthly bills during this period, which is relevant to debates about where data centers should be built. This is consistent with electricity rates being set for an entire utility service area, so that any effect is spread across many households rather than concentrated on the neighbors of a data center. For policy, the question of who pays for data centers is therefore likely to concern how utilities and regulators allocate the cost of new grid infrastructure, as Meeks et al. (2026) suggest, more than local effects.
+
+Future work could use the capacity of each data center in megawatts, compare areas served by different utilities, and extend the analysis beyond 2021, when data center growth accelerated sharply.
+
+## References
+
+- Christensen, Laurits R., and William H. Greene. 1976. "Economies of Scale in U.S. Electric Power Generation." *Journal of Political Economy* 84 (4): 655–76.
+- Goodman-Bacon, Andrew. 2021. "Difference-in-Differences with Variation in Treatment Timing." *Journal of Econometrics* 225 (2): 254–77.
+- Knittel, Christopher R., Juan Ramon L. Senga, and Shen Wang. 2025. "Flexible Data Centers and the Grid: Lower Costs, Higher Emissions?" NBER Working Paper 34065. National Bureau of Economic Research.
+- Meeks, Robyn, Jacquelyn Pless, Zhiyuan Qi, and Zhenxuan Wang. 2026. "Who Pays for Growth? Evidence from Data Centers and the Grid." Working paper, SSRN.
+- Shehabi, Arman, Sarah J. Smith, Alex Hubbard, Alex Newkirk, Nuoa Lei, Md Abu Bakar Siddik, Billie Holecek, Jonathan Koomey, Eric Masanet, and Dale Sartor. 2024. *2024 United States Data Center Energy Usage Report*. LBNL-2001637. Berkeley, CA: Lawrence Berkeley National Laboratory.
+- Sun, Liyang, and Sarah Abraham. 2021. "Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects." *Journal of Econometrics* 225 (2): 175–99.
+- Watten, Asa, John Bistline, and Geoffrey Blanford. 2026. "Have Data Centers Raised Your Electric Bill? Causal Evidence from the United States." arXiv:2606.19777.
+- Wiser, Ryan, Eric O'Shaughnessy, Galen Barbose, Peter Cappers, and Will Gorman. 2025. "Factors Influencing Recent Trends in Retail Electricity Prices in the United States." *The Electricity Journal* 38 (4): 107516.
