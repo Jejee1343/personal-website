@@ -12,7 +12,7 @@ about:
       href: mailto:jampitjeerawan@gmail.com
     - icon: file-earmark-text
       text: Resume
-      href: resume.qmd
+      href: resume.html
     - icon: linkedIn
       text: LinkedIn
       href: https://www.linkedin.com/in/jeerawan-jampit-a14b97266/
