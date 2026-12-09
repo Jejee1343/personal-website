@@ -51,14 +51,10 @@ toc-depth: 2
 :::
 
 ::: summary
-Results-oriented analyst with a proven track record of delivering analytics
-solutions and reporting key campaign metrics in the retail and education sectors.
-I specialize in transforming complex data into clear, actionable insights that
-support strategic decisions at the leadership level. Skilled in SQL, R, advanced
-Excel, and Tableau, with the collaboration and communication skills to engage
-business partners effectively. Comfortable in fast-paced environments with a
-varied workload, and experienced in managing multichannel marketing campaigns
-across Facebook, Line, TikTok, and Instagram.
+Results-oriented analyst with a proven track record of delivering analytics solutions and reporting key campaign metrics in the retail and education sectors.
+I specialize in transforming complex data into clear, actionable insights that support strategic decisions at the leadership level.
+Skilled in SQL, R, advanced Excel, and Tableau, with the collaboration and communication skills to engage business partners effectively.
+Comfortable in fast-paced environments with a varied workload, and experienced in managing multichannel marketing campaigns across Facebook, Line, TikTok, and Instagram.
 :::
 
 ## Education
@@ -93,25 +89,23 @@ Bangkok, Thailand
 
 ## Skills
 
-:::::: {.grid .resume-skills}
-
-::::: {.g-col-12 .g-col-sm-6}
+::::: {.grid .resume-skills}
+::: {.g-col-12 .g-col-sm-6}
 - Marketing analytics and competitive intelligence
 - Programming and database querying (R, SQL)
 - Applied mathematics and statistics
 - Cross-functional teams and stakeholder management
 - Adobe Photoshop and Illustrator
-:::::
+:::
 
-::::: {.g-col-12 .g-col-sm-6}
+::: {.g-col-12 .g-col-sm-6}
 - Metrics and KPI frameworks
 - Analytics and data visualization (Tableau, Excel)
 - Project management
 - Written and verbal communication
 - Multichannel digital marketing management
+:::
 :::::
-
-::::::
 
 ## Experience
 
@@ -129,12 +123,9 @@ Old Dominion University — Strome College of Business
 Norfolk, Virginia
 :::
 
-- Manage an annual operating budget — tracking income and expenses, reconciling
-  accounts, and reporting the financial position to the officer board each semester.
-- Plan and support more than **30 events** per year, from logistics through
-  post-event reporting.
-- Mentor **14 officers** on budgeting, event planning, and organizational
-  operations, and contribute to the club's Annual Report.
+- Manage an annual operating budget — tracking income and expenses, reconciling accounts, and reporting the financial position to the officer board each semester.
+- Plan and support more than **30 events** per year, from logistics through post-event reporting.
+- Mentor **14 officers** on budgeting, event planning, and organizational operations, and contribute to the club's Annual Report.
 
 ::: org
 Integrity Staffing Services
@@ -150,17 +141,11 @@ Integrity Staffing Services
 Virginia Beach, Virginia
 :::
 
-- Attended augmented-AI roadmap meetings where leadership evaluated custom AI tools
-  for reducing manual workload and operating costs.
-- Used Avionté staffing software to support reporting, data tracking, and analysis
-  of candidate pipelines, job orders, client activity, and placement outcomes,
-  identifying trends in applicant flow and recruiting activity.
-- Cleaned and organized candidate, client, and job-order data to improve reporting
-  accuracy and support business decision-making.
-- Worked closely with the leadership team, using Avionté data to summarize key
-  staffing metrics for supervisors.
-- Collaborated across the sales, recruiting, and leadership teams to redefine KPIs
-  around each team's goals.
+- Attended augmented-AI roadmap meetings where leadership evaluated custom AI tools for reducing manual workload and operating costs.
+- Used Avionté staffing software to support reporting, data tracking, and analysis of candidate pipelines, job orders, client activity, and placement outcomes, identifying trends in applicant flow and recruiting activity.
+- Cleaned and organized candidate, client, and job-order data to improve reporting accuracy and support business decision-making.
+- Worked closely with the leadership team, using Avionté data to summarize key staffing metrics for supervisors.
+- Collaborated across the sales, recruiting, and leadership teams to redefine KPIs around each team's goals.
 
 ::: org
 Old Dominion University — School of Public Service
@@ -176,13 +161,9 @@ Old Dominion University — School of Public Service
 Norfolk, Virginia
 :::
 
-- Worked with the Director of the School of Public Service to conduct a competitive
-  analysis of **391 Public Administration and Public Policy graduate programs**
-  nationwide, using statistical techniques to identify trends and opportunities.
-- Provided insight into curriculum, enrollment, and demographics, with pros and cons
-  compared to the Old Dominion University program.
-- Managed three projects simultaneously, prioritizing tasks and deadlines while
-  verifying data sources and managing datasets.
+- Worked with the Director of the School of Public Service to conduct a competitive analysis of **391 Public Administration and Public Policy graduate programs** nationwide, using statistical techniques to identify trends and opportunities.
+- Provided insight into curriculum, enrollment, and demographics, with pros and cons compared to the Old Dominion University program.
+- Managed three projects simultaneously, prioritizing tasks and deadlines while verifying data sources and managing datasets.
 
 ::: org
 Printing Innovation Inc.
@@ -198,12 +179,9 @@ Printing Innovation Inc.
 Khon Kaen, Thailand
 :::
 
-- Analyzed KPIs including engagement rate and lead conversions to optimize social
-  media strategy.
-- Collaborated with the sales and import–export teams to align social campaigns with
-  trade deals, improving campaign effectiveness.
-- Tracked, analyzed, and reported key campaign metrics in monthly performance
-  reports with clear, actionable insights.
+- Analyzed KPIs including engagement rate and lead conversions to optimize social media strategy.
+- Collaborated with the sales and import–export teams to align social campaigns with trade deals, improving campaign effectiveness.
+- Tracked, analyzed, and reported key campaign metrics in monthly performance reports with clear, actionable insights.
 
 ::: entry
 **Social Media Marketing Specialist** (Freelance)
@@ -212,12 +190,9 @@ Khon Kaen, Thailand
 :::
 
 - Worked toward a **20% increase** in sales within one month from online markets.
-- Developed and published content for sublimation products across Facebook, Line,
-  TikTok, Instagram, and the company website.
-- Executed integrated social media campaigns to drive audience growth, brand
-  awareness, and sales, tailored to each channel's audience.
-- Created persuasive content that resonated with the intended audience and
-  contributed to overall marketing success.
+- Developed and published content for sublimation products across Facebook, Line, TikTok, Instagram, and the company website.
+- Executed integrated social media campaigns to drive audience growth, brand awareness, and sales, tailored to each channel's audience.
+- Created persuasive content that resonated with the intended audience and contributed to overall marketing success.
 
 ::: org
 Aksorn Education Public Company
@@ -233,13 +208,9 @@ Aksorn Education Public Company
 Bangkok, Thailand
 :::
 
-- Created over **50 products** in six months, including textbook covers,
-  illustrations, video presentations, and teaching media.
-- Combined creative and technical work: designing visual content for educational and
-  entertainment purposes, and developing graphics, illustrations, images, and layouts
-  that adhered to the company's brand standards.
+- Created over **50 products** in six months, including textbook covers, illustrations, video presentations, and teaching media.
+- Combined creative and technical work: designing visual content for educational and entertainment purposes, and developing graphics, illustrations, images, and layouts that adhered to the company's brand standards.
 
 ## Contact
 
-Email me at [jjamp001@odu.edu](mailto:jjamp001@odu.edu), or connect on
-[LinkedIn](https://www.linkedin.com/in/jeerawan-jampit-a14b97266/).
+Email me at [jampitjeerawan\@gmail.com](mailto:jampitjeerawan@gmail.com), or connect on [LinkedIn](https://www.linkedin.com/in/jeerawan-jampit-a14b97266/).

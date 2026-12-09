@@ -9,7 +9,7 @@ about:
   links:
     - icon: envelope
       text: Email
-      href: mailto:jjamp001@odu.edu
+      href: mailto:jampitjeerawan@gmail.com
     - icon: file-earmark-text
       text: Resume
       href: resume.qmd
