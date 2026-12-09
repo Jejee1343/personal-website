@@ -12,8 +12,8 @@ about:
       href: mailto:jampitjeerawan@gmail.com
     - icon: file-earmark-text
       text: Resume
-      href: resume.html
-    - icon: linkedIn
+      href: /personal-website/resume.html
+    - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/jeerawan-jampit-a14b97266/
 toc: false
@@ -24,5 +24,9 @@ toc: false
 I'm a graduate student in economics at Old Dominion University, where I'm pursuing my M.A.
 I'm drawn to econometrics, economic analytics, health economics, and business analysis - essentially, any place where data can help explain how people and markets behave.
 Along the way I've worked in data analysis, marketing analytics, competitive intelligence, and staffing analytics, using tools like Excel, SQL, R, Tableau, and Avionté.
+
+You can read my full [resume](resume.qmd), the work from my
+[internship](internship.qmd) at Integrity Staffing Services, or my
+[research](research.qmd).
 
 > "Creativity is thinking up new things. Innovation is doing new things." - **Theodore Levitt**
