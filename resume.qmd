@@ -66,7 +66,7 @@ Old Dominion University
 ::: entry
 M.A. Economics
 
-[2025 – Present]{.entry-date}
+[2025 - Present]{.entry-date}
 :::
 
 ::: place
@@ -78,9 +78,9 @@ King Mongkut's University of Technology Thonburi
 :::
 
 ::: entry
-B.Tech. Medical and Science Media — First Class Honors, GPA 3.61
+B.Tech. Medical and Science Media - (First Class Honors)
 
-[2018 – 2022]{.entry-date}
+[2018 - 2022]{.entry-date}
 :::
 
 ::: place
@@ -110,20 +110,20 @@ Bangkok, Thailand
 ## Experience
 
 ::: org
-Old Dominion University — Strome College of Business
+Old Dominion University - Strome College of Business
 :::
 
 ::: entry
 **Graduate Assistant**, American Marketing Association Club, Marketing Department
 
-[Aug 2026 – Present]{.entry-date}
+[Aug 2026 - Present]{.entry-date}
 :::
 
 ::: place
 Norfolk, Virginia
 :::
 
-- Manage an annual operating budget — tracking income and expenses, reconciling accounts, and reporting the financial position to the officer board each semester.
+- Manage an annual operating budget - tracking income and expenses, reconciling accounts, and reporting the financial position to the officer board each semester.
 - Plan and support more than **30 events** per year, from logistics through post-event reporting.
 - Mentor **14 officers** on budgeting, event planning, and organizational operations, and contribute to the club's Annual Report.
 
@@ -134,7 +134,7 @@ Integrity Staffing Services
 ::: entry
 **Business Analyst Intern**
 
-[May 2026 – Aug 2026]{.entry-date}
+[May 2026 - Aug 2026]{.entry-date}
 :::
 
 ::: place
@@ -154,7 +154,7 @@ Old Dominion University — School of Public Service
 ::: entry
 **Graduate Research Assistant**, Marketing and Competitive Intelligence Analysis
 
-[Aug 2025 – May 2026]{.entry-date}
+[Aug 2025 - May 2026]{.entry-date}
 :::
 
 ::: place
@@ -172,7 +172,7 @@ Printing Innovation Inc.
 ::: entry
 **Social Media Analyst** (Contract)
 
-[June 2023 – May 2026]{.entry-date}
+[June 2023 - May 2026]{.entry-date}
 :::
 
 ::: place
@@ -186,7 +186,7 @@ Khon Kaen, Thailand
 ::: entry
 **Social Media Marketing Specialist** (Freelance)
 
-[April 2021 – May 2023]{.entry-date}
+[April 2021 - May 2023]{.entry-date}
 :::
 
 - Worked toward a **20% increase** in sales within one month from online markets.
@@ -201,7 +201,7 @@ Aksorn Education Public Company
 ::: entry
 **Graphic Designer Intern**, Edutainment Media
 
-[June 2021 – Dec 2021]{.entry-date}
+[June 2021 - Dec 2021]{.entry-date}
 :::
 
 ::: place
