@@ -112,7 +112,6 @@ The atlas does not report opening years, so I used the edit history of OpenStree
 
 I kept only households that pay their own electricity bill, about 1.68 million households.
 I used the ACS household weight in all statistics and regressions, and converted all dollars to 2021 dollars with the Consumer Price Index.
-
 These data fit the question well, because they measure what households actually pay, every year.
 Their main weakness is that a bill is price times usage, so the two cannot be separated.
 
@@ -659,14 +658,10 @@ The assumption is reasonable here because the control PUMAs also attract data ce
 
 The design also assumes no anticipation, meaning that bills do not change before the data center opens.
 This is plausible for households, because utilities adjust rates slowly and only after new demand arrives.
-
 The weakest assumption is that control PUMAs are not affected by data centers in treated PUMAs.
 A utility charges the same rate across its entire service area, so if a data center changes rates for a whole utility, control PUMAs served by the same utility are also affected, and my estimate moves toward zero.
 The timing of treatment is a related concern.
 OpenStreetMap shows when a site was first added to the map, which can be later than the real opening, and errors in timing would also bias the estimate toward zero.
-
-Finally, the controls must not themselves be affected by the data center.
-This is why home value and income are excluded.
 
 ### Why this method
 
@@ -677,7 +672,7 @@ No cutoff determines where data centers open, so regression discontinuity does n
 The main strength of the method is that it removes all differences between places that do not change over time, and all shocks that hit every place in the same year.
 Its main weaknesses are its reliance on parallel trends, which can only be checked before opening, and the small number of control PUMAs, which limits precision.
 
-## Results
+## Difference-in-differences
 
 ```{r}
 #| label: estimate
@@ -794,8 +789,6 @@ draw_es <- function(x, shift, col, pch) {
 show_e <- -5:6
 ```
 
-### A simple example
-
 Before turning to the full model, a simple two-by-two comparison shows how difference-in-differences works in this setting.
 I take the PUMAs whose first data center opened in 2016 with the 5-mile buffer, 9 PUMAs, and compare them with the 14 control PUMAs.
 The years 2012 to 2015 are before opening and the years 2016 to 2021 are after.
@@ -857,6 +850,8 @@ This simple comparison has three limits, which the full model addresses.
 It uses only one opening-year group, it does not control for household characteristics, and it compares the average of all years before with the average of all years after.
 The full model below uses every opening-year group, adds household controls and fixed effects, and compares each year with the year just before opening.
 This is why its estimate differs from the simple one.
+
+## Result
 
 ```{r}
 #| label: tbl-results
@@ -1105,3 +1100,4 @@ Wiser, Ryan, Eric O'Shaughnessy, Galen Barbose, Peter Cappers, and Will Gorman.
 ## Summary Video
 
 {{< video https://youtu.be/uHA8fUE0BJc >}}
+
