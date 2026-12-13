@@ -81,7 +81,7 @@
     "href": "index.html",
     "title": "Jeerawan Jampit",
     "section": "",
-    "text": "I’m a graduate student in economics at Old Dominion University, where I’m pursuing my M.A. I’m drawn to econometrics, economic analytics, health economics, and business analysis - essentially, any place where data can help explain how people and markets behave. Along the way I’ve worked in data analysis, marketing analytics, competitive intelligence, and staffing analytics, using tools like Excel, SQL, R, Tableau, and Avionté.\nYou can read my full resume, the work from my internship at Integrity Staffing Services, or my research.\n\n“Creativity is thinking up new things. Innovation is doing new things.” - Theodore Levitt"
+    "text": "I’m a graduate student in economics at Old Dominion University, where I’m pursuing my M.A. I’m drawn to econometrics, economic analytics, health economics, and business analysis - essentially, any place where data can help explain how people and markets behave. Along the way I’ve worked in data analysis, marketing analytics, competitive intelligence, and staffing analytics, using tools like Excel, SQL, R, Tableau, and Avionté.\n\n“Creativity is thinking up new things. Innovation is doing new things.” - Theodore Levitt"
   },
   {
     "objectID": "index.html#welcome",
@@ -194,5 +194,12 @@
     "title": "Do Data Centers Change Household Electricity Bills?",
     "section": "References",
     "text": "References\nChristensen, Laurits R., and William H. Greene. 1976. “Economies of Scale in U.S. Electric Power Generation.” Journal of Political Economy 84 (4): 655–76.\nGoodman-Bacon, Andrew. 2021. “Difference-in-Differences with Variation in Treatment Timing.” Journal of Econometrics 225 (2): 254–77.\nKnittel, Christopher R., Juan Ramon L. Senga, and Shen Wang. 2025. “Flexible Data Centers and the Grid: Lower Costs, Higher Emissions?” NBER Working Paper 34065. National Bureau of Economic Research.\nMeeks, Robyn, Jacquelyn Pless, Zhiyuan Qi, and Zhenxuan Wang. 2026. “Who Pays for Growth? Evidence from Data Centers and the Grid.” Working paper, SSRN.\nShehabi, Arman, Sarah J. Smith, Alex Hubbard, Alex Newkirk, Nuoa Lei, Md Abu Bakar Siddik, Billie Holecek, Jonathan Koomey, Eric Masanet, and Dale Sartor. 2024. 2024 United States Data Center Energy Usage Report. LBNL-2001637. Berkeley, CA: Lawrence Berkeley National Laboratory.\nSun, Liyang, and Sarah Abraham. 2021. “Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects.” Journal of Econometrics 225 (2): 175–99.\nWatten, Asa, John Bistline, and Geoffrey Blanford. 2026. “Have Data Centers Raised Your Electric Bill? Causal Evidence from the United States.” arXiv:2606.19777.\nWiser, Ryan, Eric O’Shaughnessy, Galen Barbose, Peter Cappers, and Will Gorman. 2025. “Factors Influencing Recent Trends in Retail Electricity Prices in the United States.” The Electricity Journal 38 (4): 107516."
+  },
+  {
+    "objectID": "index.html#hello",
+    "href": "index.html#hello",
+    "title": "Jeerawan Jampit",
+    "section": "",
+    "text": "I’m a graduate student in economics at Old Dominion University, where I’m pursuing my M.A. I’m drawn to econometrics, economic analytics, health economics, and business analysis - essentially, any place where data can help explain how people and markets behave. Along the way I’ve worked in data analysis, marketing analytics, competitive intelligence, and staffing analytics, using tools like Excel, SQL, R, Tableau, and Avionté.\n\n“Creativity is thinking up new things. Innovation is doing new things.” - Theodore Levitt"
   }
 ]
