@@ -100,23 +100,21 @@ For the method, I follow Goodman-Bacon (2021), who shows that the usual two-way 
 
 ### Sources
 
-The American Community Survey (ACS) is a large annual survey of U.S. households.
-Its Public Use Microdata Sample (PUMS) reports the answers of individual households, including how much each pays for electricity per month.
-The smallest geographic unit in the PUMS is the Public Use Microdata Area (PUMA), which contains at least 100,000 people.
-The Census Bureau did not release a standard 1-year file for 2020 because of COVID, so 2020 is missing from the data.
-I use the 1-year files for 2012 to 2019 and 2021 for eight states in the Mid-Atlantic: Virginia, Maryland, Delaware, the District of Columbia, Pennsylvania, New Jersey, West Virginia and North Carolina.
-The outcome is the monthly electricity cost, `ELEP`, and the placebo outcome is the yearly cost of other fuels, `FULP`.
+The American Community Survey is a large annual survey of U.S. households.
+Its Public Use Microdata Sample reports how much each household pays for electricity per month,and for other fuels per year, which I use as a placebo outcome.
+The smallest area in the PUMS is the Public Use Microdata Area, which has at least 100,000 people.
+I use the 1-year files for 2012 to 2019 and 2021 for eight Mid-Atlantic states.
+There is no standard 2020 file because of COVID.
 
-The boundaries of the 367 PUMAs in these states come from the 2010 PUMA files of the Integrated Public Use Microdata Series (IPUMS).
-The locations of 383 data centers come from the Integrated Multisector Multiscale Modeling (IM3) Data Center Atlas of the Pacific Northwest National Laboratory.
-The atlas does not report when each site opened, so I used the edit history of OpenStreetMap and took the first year each site appears on the map as its opening year.
+The boundaries of the 367 PUMAs come from the Integrated Public Use Microdata Series.
+The locations of 383 data centers come from the Integrated Multisector Multiscale Modeling (IM3) Data Center Atlas.
+The atlas does not report opening years, so I used the edit history of OpenStreetMap and took the first year each site appears on the map.
 
-I kept only households that pay their own electricity bill, which left about 1.68 million households.
-I used the ACS household weight `WGTP` in all summary statistics and regressions, so that each household counts for the number of homes it represents, and I converted all dollar amounts to 2021 dollars with the Consumer Price Index (CPI).
+I kept only households that pay their own electricity bill, about 1.68 million households.
+I used the ACS household weight in all statistics and regressions, and converted all dollars to 2021 dollars with the Consumer Price Index.
 
-These data fit the question well.
-They measure what households actually pay rather than an average price, and they are available every year, so the same areas can be followed before and after a data center opens.
-Their main weakness is that bills are reported by households and rounded, and they cover the whole month, so the price of electricity cannot be separated from the amount a home uses.
+These data fit the question well, because they measure what households actually pay, every year.
+Their main weakness is that a bill is price times usage, so the two cannot be separated.
 
 ```{r}
 #| label: data
@@ -421,27 +419,18 @@ datasummary_df(as_text(sum_tab))
 ```
 
 @tbl-summary reports summary statistics for the main variables.
-The average household pays about \$169 a month for electricity in 2021 dollars.
-About 38% of homes heat with electricity, and these homes use much more power in winter.
-The monthly bill is the outcome.
-Other-fuel cost, the annual cost of oil, propane, wood and coal, serves as a placebo outcome, because a data center should not affect it.
+The average household pays about \$169 a month for electricity in 2021 dollars, and about 38% of homes heat with electricity.
+Other-fuel cost, the yearly cost of oil, propane, wood and coal, is a placebo outcome, because a data center should not affect it.
 
 The minimum and maximum values look reasonable.
-Monthly bills range from \$4 to \$930.
-The median bill is \$144, below the mean of \$169, because a small number of households pay very large bills.
+Monthly bills range from \$4 to \$930, and the median of \$144 is below the mean because a few households pay very large bills.
 Households have between 1 and 20 people, and household heads are between 15 and 96 years old.
-Commutes range from 1 to 157 minutes, with a median of 20.
-The largest values, such as a \$930 bill or a home worth \$6.6 million, are close to the top codes the Census Bureau uses to protect privacy, so the largest values are a little lower than the true values.
+The largest values are close to the Census Bureau's top codes, which protect privacy.
 
-The control variables describe the size of the home and household.
-They are the number of people, rooms and bedrooms, whether the home is a single-family house, whether the household owns it, and the age of the household head.
-The ACS does not record square footage, so rooms and bedrooms stand in for it.
-I also included whether the home was built in 2000 or later, because newer homes use less power, and the head's commute time and whether the head works from home, because people at home use more power.
-For heads who do not commute, I set commute time to zero and added an indicator for not commuting, so that these households stay in the regressions.
-
-I did not control for home value or income.
-A data center can raise local home values and incomes, so these variables could themselves be affected by the treatment, and controlling for them would remove part of the effect.
-Home value appears in the table only to describe the sample.
+The controls describe the home and household: the number of people, rooms and bedrooms, single-family house, owner, the head's age, whether the home was built in 2000 or later, and the head's commute time and work from home.
+Rooms and bedrooms stand in for square footage, which the ACS does not record.
+For heads who do not commute, I set commute time to zero and added an indicator for not commuting.
+I did not control for home value or income, because a data center can change them, and controlling for them would remove part of the effect.
 
 ```{r}
 #| label: fig-bills
@@ -844,7 +833,7 @@ datasummary_df(as_text(tab22))
 Bills fell in both groups after 2015, which matches the general decline in real bills in @fig-state.
 In the treated PUMAs the average log bill fell by 0.121, from about \$193 to \$173 a month.
 In the control PUMAs it fell by 0.088, from about \$192 to \$176.
-The control group shows how much bills would have fallen without a data center, so the difference-in-differences is −0.121 minus −0.088, or −0.033.
+The control group shows how much bills would have fallen without a data center, so the difference-in-differences is -0.121 minus -0.088, or -0.033.
 In this simple comparison, bills in the 2016 PUMAs fell about 3.3% more than in the control PUMAs.
 
 The same number comes from a regression of the log bill on a treated indicator, an after indicator and their interaction.
@@ -925,12 +914,12 @@ The regressions use about 407,000 households with the 5-mile buffer and about 17
 In column 4, the main estimate, the coefficient is 0.006, so with the 5-mile buffer bills rise by about 0.6% after a data center opens.
 With an average bill of about \$169, this is about \$1 a month.
 The standard error is 0.008 and the p-value is about 0.45, so the effect is not statistically significant.
-In column 2, with the narrower PUMA boundary, the coefficient is −0.021, so bills fall by about 2.1%, or about \$3.50 a month.
+In column 2, with the narrower PUMA boundary, the coefficient is -0.021, so bills fall by about 2.1%, or about \$3.50 a month.
 The standard error is 0.013 and the p-value is about 0.11, so this effect is not significant either.
 
 These results do not support my hypothesis that bills fall.
 Both estimates are small, they have opposite signs, and neither is significant.
-The 95% confidence interval for the 5-mile buffer runs from about −1.0% to +2.2%, and for the PUMA boundary from about −4.6% to +0.5%.
+The 95% confidence interval for the 5-mile buffer runs from about -1.0% to +2.2%, and for the PUMA boundary from about -4.6% to +0.5%.
 I can therefore rule out increases larger than about 2.2%, or about \$3.70 a month, but I cannot rule out small effects in either direction.
 There is no evidence that a nearby data center changed household bills during this period, and any effect is likely small.
 
@@ -946,7 +935,7 @@ This supports the parallel trends assumption.
 After opening, the estimates remain close to zero, with no clear trend over time.
 Estimates far from opening, such as 5 or 6 years after, come only from the earliest treated PUMAs, so they have wide confidence intervals.
 
-Two-way fixed effects, in columns 1 and 3, gives −1.7% for the PUMA boundary and −0.9% for the 5-mile buffer.
+Two-way fixed effects, in columns 1 and 3, gives -1.7% for the PUMA boundary and -0.9% for the 5-mile buffer.
 For the 5-mile buffer, it shows a small decline where Sun and Abraham shows a small increase.
 This difference reflects the bias from using already treated PUMAs as controls under staggered timing, and it is the reason Sun and Abraham is my main estimator.
 Column 5 drops the newer controls, which are home age, commute and work from home.
@@ -989,13 +978,10 @@ points(x = 100 * pl$Estimate, y = yy, pch = 16, cex = 1.3, col = "slategray")
 axis(side = 2, at = yy, labels = pl$Version, las = 1, tick = FALSE)
 ```
 
-A data center should not affect the price of heating oil or propane, so a clear effect in the placebo test in @tbl-placebo would suggest that treated areas were changing in other ways.
-Other-fuel costs fall by about 5% in both versions.
-Neither change is significant at the 5% level, with p-values of 0.28 for the PUMA boundary and 0.06 for the 5-mile buffer, although the 5-mile result is close.
+A data center should not affect the price of heating oil or propane, so this effect should be zero.
+In @tbl-placebo, other-fuel costs fall by about 5% in both versions, but neither change is significant at the 5% level, with p-values of 0.28 and 0.06.
 Few households pay for other fuel, so these estimates are noisy.
-Still, the decline suggests that treated areas may have been changing in ways I do not observe, for example through new homes that use electric heat instead of oil.
-If so, the bill estimates could also pick up part of this change.
-I test this directly in the next section.
+The next section looks at why they fall.
 
 ### Additional checks
 
@@ -1046,42 +1032,22 @@ datasummary_df(as_text(check_tab))
 ```
 
 @tbl-checks reports three additional checks.
-The first asks whether homes switched to electric heat.
-If treated areas moved from oil and propane to electric heat, for example because new homes were built, the share of homes with electric heat should rise after opening.
-The share rises by about 1.4 percentage points with the PUMA boundary and 1.2 percentage points with the 5-mile buffer, and both changes are statistically significant, with p-values of 0.03 and 0.02.
-Compared with an average share of 38%, this is a small but real change.
-It explains the fall in other-fuel costs in the placebo test, since fewer homes in treated areas burn oil or propane.
-It also matters for the main result, because a home that switches to electric heat buys more electricity.
-The main model controls for electric heat, so this shift is held fixed there, but the result shows that treated areas were changing in other ways at the same time.
 
-The second check tries to separate price from usage.
-If a data center changes the price of electricity, homes that heat with electricity should be affected more, because they buy much more power, especially in winter.
-I therefore estimate the main model separately for homes with and without electric heat.
-Bills of electric-heat homes fall by about 1.4% with the PUMA boundary and 1.3% with the 5-mile buffer, and neither change is significant.
-Homes without electric heat show a decline of 2.9% with the PUMA boundary, which is significant with a p-value of 0.04, and an increase of 0.6% with the 5-mile buffer, which is not.
-If data centers had changed the price of electricity, electric-heat homes should show the largest change, and they do not.
-The one significant estimate is for the homes that use the least electricity, which is hard to explain with a price change and is more likely due to other differences between areas.
-This is further evidence against a large price effect.
+First, the share of homes with electric heat rises by about 1.2 to 1.4 percentage points after opening, and this is significant.
+This explains the placebo result, since fewer homes in treated areas burn oil or propane, and it shows that treated areas were also changing in other ways.
 
-The third check drops 2021.
-In that year many people still worked from home because of COVID, energy prices changed a lot, and it is the only year after the missing 2020.
-Without 2021, the results keep the same signs.
-Bills fall by 1.8% with the PUMA boundary and rise by 1.4% with the 5-mile buffer, with p-values of 0.17 and 0.16.
-Neither estimate is significant, and the two versions still point in opposite directions.
+Second, if a data center changed the price of electricity, homes with electric heat should react the most, because they buy the most power.
+They do not: their bills fall by about 1.3% to 1.4%, which is not significant.
+This is evidence against a large price effect.
+
+Third, without the COVID year 2021, the results keep the same signs and are still not significant, with -1.8% for the PUMA boundary and +1.4% for the 5-mile buffer.
 
 ### Limitations
 
 The control group is small, with only 14 PUMAs under the 5-mile buffer and 6 under the PUMA boundary, so the estimates are not precise.
-The largest markets, such as Northern Virginia, already had data centers before 2012, so they are not in the treatment group, and the effect could be different there.
-
-A bill is price times usage, and the ACS cannot separate the two.
-The electric-heat check helps, since the homes that buy the most power do not respond more, which argues against a large price change.
-A small price change offset by changes in usage is still possible.
-The share of homes with electric heat also rises after opening, which suggests that treated areas were growing or building new homes at the same time.
-The controls hold electric heat fixed, but other changes that I cannot observe may come with this growth.
-
-If a data center changes rates for a whole utility area, both treated and control PUMAs are affected, and a local comparison cannot detect it.
-Finally, opening years come from OpenStreetMap and may be late, and the data have no information on the size of each data center, so a small site and a very large one count the same.
+The largest markets, such as Northern Virginia, already had data centers before 2012, so they are not in the sample.
+If a data center changes prices for a whole utility area, treated and control PUMAs are both affected, and a local comparison cannot see it.
+Finally, opening years come from OpenStreetMap and may be late, and I do not know the size of each data center in megawatts, so every site counts as one, no matter how big it is.
 
 ## Conclusion
 
@@ -1091,10 +1057,7 @@ I used ACS household data for 367 PUMAs in eight Mid-Atlantic states from 2012 t
 
 I find no evidence of an effect.
 Bills rise by about 0.6% with a 5-mile buffer and fall by about 2% with the PUMA boundary, and neither change is statistically significant.
-The years before opening show no difference in trends.
-The confidence intervals rule out increases larger than about \$3.70 a month, but not the smaller effects of about \$3 a month found in national studies.
-Homes that heat with electricity do not respond more than other homes, and the results are similar without 2021.
-Treated areas did move toward electric heat after a data center opened, which suggests that they were also changing in other ways.
+The years before opening show no difference in trends, and I can rule out increases larger than about \$3.70 a month.
 
 For households, these findings suggest that a nearby data center did not bring a large change in monthly bills during this period, which matters for debates about where data centers should be built.
 This fits the fact that electricity prices are set for a whole utility area, so any effect is shared by many households instead of falling only on the neighbors of a data center.
@@ -1106,11 +1069,11 @@ Future work could use the capacity of each data center in megawatts, compare are
 
 Christensen, Laurits R., and William H. Greene.
 1976.
-"Economies of Scale in U.S. Electric Power Generation." *Journal of Political Economy* 84 (4): 655–76.
+"Economies of Scale in U.S. Electric Power Generation." *Journal of Political Economy* 84 (4): 655-76.
 
 Goodman-Bacon, Andrew.
 2021.
-"Difference-in-Differences with Variation in Treatment Timing." *Journal of Econometrics* 225 (2): 254–77.
+"Difference-in-Differences with Variation in Treatment Timing." *Journal of Econometrics* 225 (2): 254-77.
 
 Knittel, Christopher R., Juan Ramon L. Senga, and Shen Wang.
 2025.
@@ -1129,7 +1092,7 @@ Berkeley, CA: Lawrence Berkeley National Laboratory.
 
 Sun, Liyang, and Sarah Abraham.
 2021.
-"Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects." *Journal of Econometrics* 225 (2): 175–99.
+"Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects." *Journal of Econometrics* 225 (2): 175-99.
 
 Watten, Asa, John Bistline, and Geoffrey Blanford.
 2026.
