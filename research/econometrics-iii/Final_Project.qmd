@@ -1165,10 +1165,7 @@ Wiser, Ryan, Eric O'Shaughnessy, Galen Barbose, Peter Cappers, and Will Gorman.
 2025.
 "Factors Influencing Recent Trends in Retail Electricity Prices in the United States." *The Electricity Journal* 38 (4): 107516.
 
-
 ## Summary Video
-
-A short walkthrough of the question, the data, the design, and what I found.
 
 ```{=html}
 <div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;">
@@ -1179,9 +1176,4 @@ A short walkthrough of the question, the data, the design, and what I found.
     allowfullscreen
     title="Summary video: Do Data Centers Change Household Electricity Bills?"></iframe>
 </div>
-
-<p style="font-size:0.9rem;">
-  <a href="https://drive.google.com/file/d/1bFnLKF9DU6q0BIRAx9OkwlQYh5v0shh1/view?usp=sharing"
-     target="_blank" rel="noopener">Open the video in Google Drive</a>
-</p>
 ```
