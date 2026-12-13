@@ -12,15 +12,12 @@ format:
     tbl-cap-location: top
     fig-cap-location: bottom
 toc: true
+self-contained: true
 editor: source
 ---
 
 ```{r setup, include=FALSE}
 # DO NOT EDIT THIS
-
-# Data location
-knitr::opts_knit$set(root.dir = "/Users/jeerawanjampit/Desktop/Econometrics III/Final Project")
-
 
 knitr::opts_chunk$set(fig.align = 'center')
 knitr::opts_chunk$set(out.width = '90%')
@@ -55,72 +52,48 @@ knitr::knit_hooks$set(
 
 ## Introduction
 
-Data centers run cloud computing and artificial intelligence, and they use large amounts of electricity.
-A single large data center can use as much power as a small city.
-In 2024, data centers used about 4.5% of all electricity in the United States (Watten, Bistline, and Blanford 2026), and a report for the U.S.
-Department of Energy expects this share to reach between 6.7% and 12% by 2028 (Shehabi et al. 2024).
-Northern Virginia is the largest data center market in the world, and many new sites have opened across the Mid-Atlantic over the past decade.
+Data centers run cloud computing and artificial intelligence, and they use a lot of electricity.
+In 2024, they used about 4.5% of all electricity in the United States (Watten, Bistline, and Blanford 2026), and this could reach 12% by 2028 (Shehabi et al. 2024).
+Northern Virginia is the largest data center market in the world, and many people worry that data centers raise the electricity bills of the households around them.
 
-This growth has raised concern that data centers increase the electricity bills of ordinary households.
-About 70% of Americans say they oppose a data center being built near them (Watten, Bistline, and Blanford 2026), and some states and local governments have tried to limit new sites.
-The economic effect is not obvious.
-A data center is a very large new customer, so it can help pay the fixed costs of the grid, such as power lines, and reduce the share of those costs paid by each household.
-Large new demand can also force a utility to build new power plants and lines, which raises costs for all customers.
-
-My hypothesis is that household bills fall after a data center opens nearby.
-Electricity rates are set to recover the cost of the grid, and much of that cost is fixed.
-Power lines and substations cost about the same whether they carry little power or a lot.
-When a very large customer joins, it pays part of these fixed costs, and each household pays less.
-Watten, Bistline, and Blanford (2026) make this economies of scale argument.
-If instead new demand requires new generation and transmission, and the utility passes these costs on to all customers, bills rise, as Meeks et al. (2026) find.
+The effect could go either way.
+A data center is a very large customer, so it helps pay the fixed costs of the grid, such as power lines, and each household pays less.
+But a lot of new demand can also force the utility to build new power plants and lines, and all customers pay for them.
+My hypothesis is that bills go down, because of the fixed-cost argument.
 The null hypothesis is that bills do not change.
 
 This paper asks whether household electricity bills change after a data center opens nearby.
-I use household data from the American Community Survey for 367 areas in eight Mid-Atlantic states from 2012 to 2021, together with the location and opening year of 383 data centers.
+I use household data from the American Community Survey for 367 areas in eight Mid-Atlantic states from 2012 to 2021, and the opening year of 383 data centers.
 Because data centers open in different years in different places, I use a staggered difference-in-differences design with the Sun and Abraham (2021) estimator.
-I compare households in areas where a data center opens with households in areas whose first data center opens only after 2021.
-These control areas are a close match because they also attract data centers, only later.
+The control group is areas whose first data center opens only after 2021.
 
 I find no evidence that a nearby data center changes household electricity bills.
-In my main specification, bills rise by about 0.6% after a data center opens, or about \$1 a month, and the estimate is not statistically significant.
+In my main specification, bills rise by about 0.6%, or about \$1 a month, and this is not statistically significant.
 With a narrower definition of nearby, bills fall by about 2%, which is also not significant.
-The years before opening show no difference in trends between the two groups.
-The confidence intervals rule out increases larger than about \$3.70 a month, but they cannot rule out the smaller effects of about \$3 a month found in national studies.
-Homes that heat with electricity do not respond more than other homes, and the results are similar without the COVID year 2021.
-Before 2021, a new data center did not cause a large change in the bills of the households living near it.
+The years before opening show no difference in trends, and I can rule out increases larger than about \$3.70 a month.
 
 ## Literature Review
 
-Two recent papers study how data centers affect electricity prices, and they reach opposite conclusions.
+Two recent papers study how data centers affect electricity prices, and they find opposite results.
+Watten, Bistline, and Blanford (2026) use data for the whole United States from 2015 to 2024.
+They find that data centers lowered residential electricity prices a little: when data center capacity doubles, prices fall by about 3.5%.
+Their reason is economies of scale.
+The grid has large fixed costs, so when total demand grows, the cost of each unit of power goes down.
+They also warn that this could change if the grid runs out of capacity.
 
-Watten, Bistline, and Blanford (2026) study the whole United States from 2015 to 2024 with an instrumental variables approach.
-They find that data centers slightly lowered average retail electricity rates.
-A doubling of data center capacity reduces residential prices by about 3.5%.
-They explain this with economies of scale, since the grid has large fixed costs and the cost per unit falls as total demand grows.
-They also warn that this effect could reverse if the grid runs short of capacity.
+Meeks, Pless, Qi, and Wang (2026) study each electric utility from 2010 to 2024.
+They find the opposite: data centers raise residential prices by about 2.1%, or about \$3 a month for the average household.
+The increase is largest for investor-owned utilities, about 5.6%.
+Their reason is that utilities build new lines and power plants for data centers and pass the cost on to all customers.
 
-Meeks, Pless, Qi, and Wang (2026) link data center entry from 2010 to 2024 to the prices, investments and regulation of each electric utility.
-They find that data center entry raises residential rates by about 2.1%.
-The effect is concentrated among investor-owned utilities, where average rates rise by about 5.6%.
-Utilities build new infrastructure and pass the cost on to customers, although the increase is smaller where existing capacity is used more fully.
+Other studies support both sides.
+Christensen and Greene (1976) show that producing electricity has economies of scale, and Wiser et al. (2025) find that states where electricity demand grew fastest often saw prices fall.
+Knittel, Senga, and Wang (2025) show that the cost of data centers depends on when they use power.
 
-Other work helps explain why the effect can go in either direction.
-Christensen and Greene (1976) show that electricity generation has economies of scale, which is why more demand can lower prices.
-Wiser et al. (2025) study why retail electricity prices changed across U.S. states.
-From 2019 to 2024, the states with the fastest growth in electricity demand usually saw prices fall after adjusting for inflation, while states where demand fell often saw prices rise.
-This pattern is consistent with more sales spreading a utility's fixed costs more thinly.
-Knittel, Senga, and Wang (2025) model the power grid in three regions, including the Mid-Atlantic, and show that data centers that move some of their work away from peak hours lower system costs.
-These studies suggest that the effect of a data center depends on whether it mainly helps pay for the existing grid or mainly requires new investment.
-
-This paper differs from earlier work in three ways.
-Both main papers use prices at the state or utility level, while I use the bills of individual households.
-A bill is what a household actually pays, so it is the most direct measure of the cost to consumers.
-I also study local effects, asking whether households living near a new data center are affected, rather than a whole state.
-Finally, I focus on the Mid-Atlantic, the region with the largest concentration of data centers in the country.
-
-The method builds on recent work on difference-in-differences with staggered treatment timing.
-Goodman-Bacon (2021) shows that the standard two-way fixed effects estimator can be biased when units are treated in different years, because it uses already treated units as controls.
-Sun and Abraham (2021) propose an estimator that avoids this problem, and I use it as my main method.
+My paper is different in two ways.
+Both main papers use prices for a whole state or utility, while I use the bills of individual households, which is what families actually pay.
+I also look at local effects, asking whether households living near a new data center are affected.
+For the method, I follow Goodman-Bacon (2021), who shows that the usual two-way fixed effects model can be biased when places are treated in different years, and I use the Sun and Abraham (2021) estimator, which avoids this problem.
 
 ## Data
 
@@ -140,7 +113,7 @@ The atlas does not report when each site opened, so I used the edit history of O
 I kept only households that pay their own electricity bill, which left about 1.68 million households.
 I used the ACS household weight `WGTP` in all summary statistics and regressions, so that each household counts for the number of homes it represents, and I converted all dollar amounts to 2021 dollars with the Consumer Price Index (CPI).
 
-These data suit the question well.
+These data fit the question well.
 They measure what households actually pay rather than an average price, and they are available every year, so the same areas can be followed before and after a data center opens.
 Their main weakness is that bills are reported by households and rounded, and they cover the whole month, so the price of electricity cannot be separated from the amount a home uses.
 
@@ -452,12 +425,12 @@ About 38% of homes heat with electricity, and these homes use much more power in
 The monthly bill is the outcome.
 Other-fuel cost, the annual cost of oil, propane, wood and coal, serves as a placebo outcome, because a data center should not affect it.
 
-The minimum and maximum values are plausible.
+The minimum and maximum values look reasonable.
 Monthly bills range from \$4 to \$930.
 The median bill is \$144, below the mean of \$169, because a small number of households pay very large bills.
 Households have between 1 and 20 people, and household heads are between 15 and 96 years old.
 Commutes range from 1 to 157 minutes, with a median of 20.
-The largest values, such as a \$930 bill or a home worth \$6.6 million, are close to the top codes the Census Bureau applies to protect privacy, so the upper end of each variable is slightly compressed.
+The largest values, such as a \$930 bill or a home worth \$6.6 million, are close to the top codes the Census Bureau uses to protect privacy, so the largest values are a little lower than the true values.
 
 The control variables describe the size of the home and household.
 They are the number of people, rooms and bedrooms, whether the home is a single-family house, whether the household owns it, and the age of the household head.
@@ -573,9 +546,9 @@ legend("topright", legend = c("treated, data center opens 2013 to 2020",
 ```
 
 @tbl-balance compares the two groups in 2012, before any treatment.
-The groups differ in levels, but the PUMA fixed effects absorb level differences, so the more important question is whether the groups move together over time.
+The groups are different in levels, but the PUMA fixed effects remove differences in levels, so the more important question is whether the groups move together over time.
 @fig-raw shows that they follow very similar paths.
-Control PUMAs pay about \$15 to \$20 more per month in every year, but the gap is stable over time, and the PUMA fixed effects remove a constant gap.
+Control PUMAs pay about \$15 to \$20 more per month in every year, but the gap is stable over time, and the PUMA fixed effects remove a gap that stays the same.
 Because the treated line combines PUMAs that open in different years, the next section aligns them by year of opening.
 
 ## Empirical Strategy
@@ -711,7 +684,7 @@ Many PUMAs are treated in different years, while others remain untreated during 
 Synthetic control works best with one or a few treated units, whereas this study has dozens.
 No cutoff determines where data centers open, so regression discontinuity does not apply, and no strong instrument is available.
 
-The main strength of the method is that it removes all time-invariant differences between places and all common shocks across years.
+The main strength of the method is that it removes all differences between places that do not change over time, and all shocks that hit every place in the same year.
 Its main weaknesses are its reliance on parallel trends, which can only be checked before opening, and the small number of control PUMAs, which limits precision.
 
 ## Results
@@ -1075,7 +1048,7 @@ datasummary_df(as_text(check_tab))
 The first asks whether homes switched to electric heat.
 If treated areas moved from oil and propane to electric heat, for example because new homes were built, the share of homes with electric heat should rise after opening.
 The share rises by about 1.4 percentage points with the PUMA boundary and 1.2 percentage points with the 5-mile buffer, and both changes are statistically significant, with p-values of 0.03 and 0.02.
-Relative to an average share of 38%, this is a small but meaningful shift.
+Compared with an average share of 38%, this is a small but real change.
 It explains the fall in other-fuel costs in the placebo test, since fewer homes in treated areas burn oil or propane.
 It also matters for the main result, because a home that switches to electric heat buys more electricity.
 The main model controls for electric heat, so this shift is held fixed there, but the result shows that treated areas were changing in other ways at the same time.
@@ -1086,11 +1059,11 @@ I therefore estimate the main model separately for homes with and without electr
 Bills of electric-heat homes fall by about 1.4% with the PUMA boundary and 1.3% with the 5-mile buffer, and neither change is significant.
 Homes without electric heat show a decline of 2.9% with the PUMA boundary, which is significant with a p-value of 0.04, and an increase of 0.6% with the 5-mile buffer, which is not.
 If data centers had changed the price of electricity, electric-heat homes should show the largest change, and they do not.
-The one significant estimate is for the homes that use the least electricity, which is hard to explain with a price change and more likely reflects other differences between areas.
+The one significant estimate is for the homes that use the least electricity, which is hard to explain with a price change and is more likely due to other differences between areas.
 This is further evidence against a large price effect.
 
 The third check drops 2021.
-In that year many people still worked from home because of COVID, and energy prices were volatile, and it is also the only year after the missing 2020.
+In that year many people still worked from home because of COVID, energy prices changed a lot, and it is the only year after the missing 2020.
 Without 2021, the results keep the same signs.
 Bills fall by 1.8% with the PUMA boundary and rise by 1.4% with the 5-mile buffer, with p-values of 0.17 and 0.16.
 Neither estimate is significant, and the two versions still point in opposite directions.
@@ -1123,10 +1096,10 @@ Homes that heat with electricity do not respond more than other homes, and the r
 Treated areas did move toward electric heat after a data center opened, which suggests that they were also changing in other ways.
 
 For households, these findings suggest that a nearby data center did not bring a large change in monthly bills during this period, which matters for debates about where data centers should be built.
-This is consistent with electricity rates being set for an entire utility service area, so that any effect is spread across many households rather than concentrated on the neighbors of a data center.
+This fits the fact that electricity prices are set for a whole utility area, so any effect is shared by many households instead of falling only on the neighbors of a data center.
 For policy, the question of who pays for data centers is therefore more likely to be about how utilities and regulators share the cost of new grid infrastructure, as Meeks et al. (2026) suggest, than about local effects.
 
-Future work could use the capacity of each data center in megawatts, compare areas served by different utilities, and extend the analysis beyond 2021, when data center growth accelerated.
+Future work could use the capacity of each data center in megawatts, compare areas served by different utilities, and extend the analysis beyond 2021, when data center growth sped up.
 
 ## References
 
@@ -1168,12 +1141,6 @@ Wiser, Ryan, Eric O'Shaughnessy, Galen Barbose, Peter Cappers, and Will Gorman.
 ## Summary Video
 
 ```{=html}
-<div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;">
-  <iframe
-    src="https://drive.google.com/file/d/1bFnLKF9DU6q0BIRAx9OkwlQYh5v0shh1/preview"
-    style="position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid #dfe4e1;border-radius:8px;"
-    allow="autoplay; fullscreen"
-    allowfullscreen
-    title="Summary video: Do Data Centers Change Household Electricity Bills?"></iframe>
-</div>
+<iframe src="https://drive.google.com/file/d/1bFnLKF9DU6q0BIRAx9OkwlQYh5v0shh1/preview"
+        width="100%" height="480" allow="autoplay" allowfullscreen></iframe>
 ```
