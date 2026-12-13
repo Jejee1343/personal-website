@@ -18,6 +18,7 @@ editor: source
 
 ```{r setup, include=FALSE}
 # DO NOT EDIT THIS
+knitr::opts_knit$set(root.dir = "/Users/jeerawanjampit/Desktop/Econometrics III/Final Project")
 
 knitr::opts_chunk$set(fig.align = 'center')
 knitr::opts_chunk$set(out.width = '90%')
